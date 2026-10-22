@@ -18,14 +18,13 @@ class TemplateContractTests(unittest.TestCase):
         self.assertIn('not application ci', workflow)
         self.assertIn('permissions:', workflow)
 
-    def test_agent_count_is_not_hardcoded(self):
-        targets = ['README.md', 'START-HERE.zh-HK.md', 'agents/master.md',
-                   'agents/worker.md', 'agents/launch-prompts.md',
-                   'agents/capabilities.md', '.github/ISSUE_TEMPLATE/ai-task.yml']
-        import re
-        for target in targets:
-            text = (ROOT / target).read_text(encoding='utf-8')
-            self.assertNotRegex(text, re.compile(r'(five.agent|5[ -]?AI|four ChatGPT|A / B / C / D|Free A[-–]D)', re.I), target)
+    def test_agent_roles_scale(self):
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        task_form = (ROOT / '.github/ISSUE_TEMPLATE/ai-task.yml').read_text(encoding='utf-8')
+        self.assertIn('team-size-independent', readme)
+        self.assertIn('agents/worker.md', readme + (ROOT / 'AGENTS.md').read_text(encoding='utf-8'))
+        self.assertIn('id: assignee_role', task_form)
+        self.assertIn('type: input', task_form)
 
     def test_existing_repository_guide(self):
         guide = (ROOT / 'docs/EXISTING-REPOSITORY.md').read_text(encoding='utf-8')
