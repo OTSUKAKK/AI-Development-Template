@@ -3,18 +3,12 @@ description: "Scoped work item with testable acceptance and handoff"
 title: "[TASK] "
 labels: []
 body:
-  - type: dropdown
+  - type: input
     id: assignee_role
     attributes:
-      label: Target agent (operator)
-      description: Assignment is provisional until owner confirms it.
-      options:
-        - A
-        - B
-        - C
-        - D
-        - MASTER
-        - Unassigned
+      label: Assigned operator or agent ID
+      description: May be a GitHub username, runtime ID, or Unassigned. Assignment is provisional until the owner confirms it.
+      placeholder: "Unassigned"
     validations:
       required: true
   - type: textarea
