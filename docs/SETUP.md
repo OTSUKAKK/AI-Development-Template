@@ -1,7 +1,7 @@
 # Repository setup checklist
 
 1. Create a new **private** empty repository, then upload this template, **or** set the source repo to **Template repository** and create new project repos through **Use this template**.
-2. Confirm README, `AGENTS.md`, role prompts, Issue forms, PR template and `.github/workflows/template-checks.yml` exist on `main`.
+2. Confirm README, `AGENTS.md`, `agents/master.md`, `agents/worker.md`, Issue forms, PR template and `.github/workflows/template-checks.yml` exist on `main`.
 3. Invite only the collaborators needed for this project, using least-privilege permissions. Do not share AI or GitHub account credentials.
 4. Decide repository branch/merge rules; on some GitHub plans private branch protection requires an upgrade. If not available, enforce human-controlled merge process and document the limitation.
 5. Create actual project specs; remove example-only placeholders only in project-specific specs, not in reusable templates.
