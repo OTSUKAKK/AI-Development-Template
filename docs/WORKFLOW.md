@@ -1,4 +1,4 @@
-# Human-operated Multi-AI Workflow
+# Scalable Multi-Agent Engineering Workflow
 
 ## Phase 0 — Bootstrap
 
@@ -10,7 +10,7 @@ MASTER records stable interfaces, splits work into small GitHub Issues using **A
 
 ## Phase 2 — Dispatch
 
-One operator per Issue. A/B/C/D launch separate ChatGPT sessions as themselves (never share credentials). Each verifies actual access to current files. Parallelize only if code paths and interfaces are non-conflicting. A task may require a separate branch or worktree if the operator's local tooling supports it.
+Assign an authorized agent or human operator per Issue according to demonstrated capabilities and available capacity. Human-operated accounts require direct action by their owners; do not share credentials. Each worker verifies actual access to current files. Parallelize only if code paths and interfaces are non-conflicting. A task may require a separate branch or worktree if the operator's local tooling supports it.
 
 ## Phase 3 — Implement
 
@@ -22,7 +22,7 @@ Open PR with standardized evidence. CI executes checks; independent reviewer che
 
 ## Phase 5 — Record and resume
 
-Issue and PR remain the source of truth. MASTER captures significant ADRs, concise `memory/STATE.md` and handoffs. When any agent starts a new chat, refresh from GitHub first. Don't load every historical file if not relevant.
+Issue and PR remain the source of truth. MASTER captures significant ADRs, concise `memory/STATE.md` and handoffs. When any agent starts a new session, refresh from GitHub first. Don't load every historical file if not relevant.
 
 ## Bounded recovery
 
