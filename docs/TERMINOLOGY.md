@@ -1,7 +1,7 @@
 # Shared terminology
 
-- **Master:** coordinating Plus account, not an unrestricted admin bot.
-- **Agent:** a ChatGPT session operated by a human collaborator in this workflow.
+- **Orchestrator / Master:** coordinating AI role; not an unrestricted admin bot.
+- **Agent:** an AI assistant or coding runtime performing a scoped task, optionally human-operated.
 - **Task / Issue:** one testable deliverable; GitHub Issue is canonical.
 - **Spec:** approved requirement or interface contract, not a conversation summary.
 - **Handoff:** evidence-backed description of work and limitations.
