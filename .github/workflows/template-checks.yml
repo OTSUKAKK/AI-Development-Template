@@ -1,0 +1,27 @@
+name: Template Integrity (not application CI)
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  template-integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate template contracts
+        run: python3 scripts/validate_template.py
+      - name: Run template self-tests
+        run: python3 -m unittest discover -s tests -v
+      # IMPORTANT: Add your application's build, lint, unit, integration,
+      # E2E and security checks in separate jobs once the stack is chosen.
+      # This workflow does NOT grant merge or release approval.

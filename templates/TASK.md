@@ -1,0 +1,38 @@
+# AI Task — Issue template reference
+
+**Goal:** [One independently verifiable outcome]  
+**Assigned operator/agent:** [A / B / C / D / MASTER]  
+**Risk:** low / medium / high  
+**Depends on:** [Issue #...]  
+**Base commit / spec version:** [SHA / link]
+
+## Context
+
+[Relevant product / interface contract links]
+
+## Allowed and forbidden changes
+
+- Allowed paths: `[paths]`
+- Forbidden paths: `[paths]`
+
+## Acceptance criteria
+
+- [ ] [Observable behavior]
+- [ ] [Tests to add / run]
+- [ ] [Integration compatibility]
+
+## Verification commands
+
+```text
+[Project-specific build / lint / unit / integration tests]
+```
+
+## Deliverables
+
+- Feature branch and PR (or reviewable patch if operator cannot write to GitHub)
+- Tests and actual results
+- Completed `templates/HANDOFF.md`
+
+## Escalation
+
+[Retry budget; high-risk approval and blocker owner]

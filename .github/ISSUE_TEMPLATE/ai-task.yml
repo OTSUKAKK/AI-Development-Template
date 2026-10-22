@@ -1,0 +1,67 @@
+name: "AI Task"
+description: "Scoped work item with testable acceptance and handoff"
+title: "[TASK] "
+labels: []
+body:
+  - type: dropdown
+    id: assignee_role
+    attributes:
+      label: Target agent (operator)
+      description: Assignment is provisional until owner confirms it.
+      options:
+        - A
+        - B
+        - C
+        - D
+        - MASTER
+        - Unassigned
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective and expected outcome
+      placeholder: "Describe one independently verifiable change"
+    validations:
+      required: true
+  - type: textarea
+    id: dependency
+    attributes:
+      label: Dependencies and current spec
+      placeholder: "Blocked by #123, spec: specs/features/feature.md, base SHA: ..."
+  - type: textarea
+    id: scope
+    attributes:
+      label: Allowed / forbidden paths
+      placeholder: "Allowed: ... / Forbidden: ..."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Observable acceptance criteria and tests
+      placeholder: "- [ ] Behavior; test command; evidence"
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk level
+      options:
+        - low
+        - medium
+        - high - explicit owner approval required
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints and escalation
+      description: "Quotas, retries, environment access, known risks"
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Planning checks
+      options:
+        - label: "Interfaces and dependencies were considered"
+        - label: "Task can be independently verified"

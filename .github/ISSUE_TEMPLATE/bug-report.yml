@@ -1,0 +1,30 @@
+name: "Bug report"
+description: "Reproducible issue with evidence"
+title: "[BUG] "
+labels: []
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Environment and commit SHA
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted logs and test evidence
+      description: "Never paste secrets or private customer information"
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact and related issues
