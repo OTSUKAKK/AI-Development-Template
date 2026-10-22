@@ -12,7 +12,7 @@
 4. Complete [`specs/project.md`](specs/project.md), then [`specs/architecture.md`](specs/architecture.md).
 5. Open an issue for each independently verifiable task using **AI Task**.
 6. Ask the designated Orchestrator to define architecture, acceptance criteria, task dependencies and responsible operators. Each agent or human operator works only on assigned Issues.
-7. Make all code changes via a feature branch and Pull Request. Run actual tests and require an independent review before merge.
+7. Enforce **One Task → One Branch → One Accountable Agent → One Pull Request → Independent Review**. Use `task/<issue-number>-<short-slug>`, record base SHA and path scope, run actual tests and require independent review before merge.
 
 ## Source of truth
 

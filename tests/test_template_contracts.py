@@ -26,6 +26,22 @@ class TemplateContractTests(unittest.TestCase):
         self.assertIn('id: assignee_role', task_form)
         self.assertIn('type: input', task_form)
 
+    def test_task_branch_and_failure_policy(self):
+        agents = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
+        workflow = (ROOT / 'docs/WORKFLOW.md').read_text(encoding='utf-8')
+        worker = (ROOT / 'agents/worker.md').read_text(encoding='utf-8')
+        issue_form = (ROOT / '.github/ISSUE_TEMPLATE/ai-task.yml').read_text(encoding='utf-8')
+        pr_form = (ROOT / '.github/PULL_REQUEST_TEMPLATE.md').read_text(encoding='utf-8')
+        for content in (agents, workflow):
+            self.assertIn('One Task', content)
+            self.assertIn('One Branch', content)
+            self.assertIn('Independent Review', content)
+            self.assertIn('DIAGNOSTICS_UNAVAILABLE', content)
+        self.assertIn('fresh branch per Issue', worker)
+        self.assertIn('id: task_branch', issue_form)
+        self.assertIn('id: base_sha', issue_form)
+        self.assertIn('Closes #...', pr_form)
+
     def test_existing_repository_guide(self):
         guide = (ROOT / 'docs/EXISTING-REPOSITORY.md').read_text(encoding='utf-8')
         self.assertIn('upstream', guide.lower())

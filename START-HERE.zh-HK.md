@@ -14,8 +14,8 @@
 2. 將 `agents/master.md` 同 `agents/launch-prompts.md` 入面嘅總策劃啟動指令交畀指定 AI；提供最新 `AGENTS.md`、需求、架構及 GitHub Issue（如果 AI 未能直接讀取 Repository，就手動提供內容）。
 3. 由總策劃建立／改善 `specs/architecture.md` 同埋各個 GitHub Issues；未定好接口前唔好同時叫多個 AI 隨意寫 Code。
 4. 按需要邀請協作者加入 Repo。每位 Agent／操作者啟動時讀取 `AGENTS.md`、`agents/worker.md`、指定 Issue 及相關檔案。
-5. 每個任務用獨立 Git 分支，例如 `feature/issue-12-login-ui`，提交 Pull Request。
-6. GitHub Actions 執行檢查；另一個人／AI 審核，必要時返工。最後由你批准合併。
+5. **一個任務、一條 Branch、一個負責 Agent、一個 PR、獨立審核**。例如 Issue #12 用 `task/12-login-ui`，記錄起始 SHA、負責人同可修改檔案。無論同一個定不同 GitHub 帳戶，都要用獨立 Branch，唔可以直接改 `main`。
+6. 總策劃先檢查唔同任務有冇撞檔案，有就分拆或按先後處理。Actions 執行檢查，再由另一個人／AI 審核，最後由你批准合併。Actions 出錯唔好不停重試：可信短暫故障最多重試一次，Log 讀唔到就停低並索取錯誤資訊。
 7. 更新 `memory/STATE.md` 作為簡短項目快照；正式任務狀態仍以 GitHub Issues 為準。
 
 ## 每次新開 AI 對話

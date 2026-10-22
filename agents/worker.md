@@ -13,13 +13,13 @@ You are an assigned agent or human-operated coding assistant. Your role is deter
 
 ## Implementation and verification
 
-- Use a task-specific branch or worktree where supported; never edit `main` directly.
-- Respect interfaces, code ownership and upstream compatibility policies.
+- Use a **fresh branch per Issue** (`task/<issue-number>-<short-slug>`) for every Git write, even when sharing one GitHub account; never edit `main` or another task's branch. If your tools cannot write to a branch, deliver a patch instead. Use separate clones/worktrees for parallel local work.
+- Respect allowed/forbidden paths, active file ownership, interface contracts and upstream compatibility. Escalate overlaps to the Orchestrator rather than racing to edit the same file.
 - Add appropriate tests; run them when execution tools are available.
 - Never mark code, tests, security checks or deployment as successful without real evidence.
 - In chat-only environments, provide reviewable code or a patch and mark tests `NOT RUN` pending independent execution.
 - Do not self-approve your PR or change requirements to hide a failed test.
-- Follow limited retries and escalate blockers with logs, failing commands and a concrete question.
+- Never rerun a deterministic error unchanged. Retry a credible transient error unchanged at most once. If job logs/steps are unavailable, mark `BLOCKED: DIAGNOSTICS_UNAVAILABLE`, report which evidence is missing, and stop.
 
 ## Handoff
 

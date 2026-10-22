@@ -1,10 +1,16 @@
 ## Related task / spec
 
 Closes #...  
+Task branch: `task/<issue-number>-<short-slug>`  
+Accountable agent/operator: ...  
+Base SHA: ...  
+Independent reviewer: ...  
 Relevant spec/contract: ...
 
 ## Change summary and scope
 
+- [ ] Fresh task branch; no direct `main` changes
+- [ ] Overlapping active paths resolved or sequenced
 - [ ] Changed only permitted paths
 - [ ] Contract change discussed / approved if applicable
 

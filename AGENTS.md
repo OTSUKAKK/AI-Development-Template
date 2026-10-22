@@ -27,13 +27,29 @@ Before editing, identify: Issue number, goal, in-scope paths, forbidden paths, d
 - Do not claim build, test, security review or deployment succeeded without real logs/links.
 - Record assumptions, unresolved risks and limitations plainly.
 
+## One-task-one-branch policy (mandatory)
+
+**One Task → One Branch → One Accountable Agent → One Pull Request → Independent Review.**
+
+- Create the GitHub Issue first. Allocate one accountable implementer/operator, even if other agents assist, plus a different reviewer.
+- Create a fresh task branch from an approved base SHA, preferably `task/<issue-number>-<short-slug>`. Record branch, base SHA, dependencies, allowed/forbidden paths, acceptance tests and reviewer in the Issue. Never keep a permanent branch per agent or reuse another task's branch.
+- Never commit directly to `main` or push into another active task's branch, regardless of whether agents share a GitHub account. Separate accounts do not remove the need for task branches.
+- Before parallel work, the Orchestrator must check active Issues/PRs for overlapping writable paths and shared interfaces. Resolve overlap by splitting ownership, sequencing tasks or naming one integrator. Scope changes need approval and Issue updates.
+- Branch isolation prevents immediate changes to `main` but does not prevent Git merge conflicts, semantic conflicts or collisions in a shared local directory. Use isolated worktrees/clones for parallel local work.
+- Open one PR per Issue; review actual diffs and tests with an independent reviewer. Require authorized approval before merging. These are team rules even when a GitHub plan cannot enforce branch protection.
+
 ## Review, merge and release
 
 Submit a PR using `.github/PULL_REQUEST_TEMPLATE.md`; attach test evidence. A different reviewer must review substantive changes. CI and review are independent of the implementer's self-evaluation. No automatic production deployment, secret access or destructive data changes without explicit authorized human approval.
 
-## Failure policy
+## Failure policy — diagnose, do not loop
 
-Classify failure (requirements, environment, implementation, integration, security). Provide reproduction steps and evidence. Retry with a bounded, targeted plan; escalate rather than loop indefinitely. Never hide a failing check.
+- Record failed check/command, commit SHA, error, attempt and available logs. Distinguish deterministic code/test, integration, transient service/network, environment/runner, permission/billing, security and unknown failures.
+- Never retry an identical deterministic failure unchanged. Fix a documented cause before rerunning a relevant check.
+- A credible transient failure permits **at most one** unchanged retry; stop if the same error recurs.
+- If Actions steps/logs are unavailable, mark `BLOCKED: DIAGNOSTICS_UNAVAILABLE`, request the missing human-visible error and stop retrying. Do not invent a root cause.
+- Permission/billing, security and destructive failures require escalation, not retries.
+- Failed or inconclusive required checks mean **NOT VERIFIED — DO NOT MERGE**. Never hide failures or claim tests passed without evidence.
 
 ## Language
 
