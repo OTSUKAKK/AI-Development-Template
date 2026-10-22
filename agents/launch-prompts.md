@@ -17,3 +17,11 @@ These prompts do **not** grant GitHub access or control over other agents. Give 
 ## Existing repository intake
 
 > Before installing or changing any files, inspect the existing repository, its license, CI, instructions, `AGENTS.md`, branches and upstream history. Follow `docs/EXISTING-REPOSITORY.md`. Propose a non-destructive integration PR; never overwrite existing rules or application code without comparing and obtaining approval.
+
+## Orchestrator: continue coordination
+
+> Read `specs/vision.md`, `ROADMAP.md`, `docs/COORDINATION.md`, current Issues and **new Issue comments** plus PR status. Compare Agent-ID and Instruction-Revision in each log, reconcile stale instructions and blockers, and publish only the next actionable batch. Ask the owner only for truly unresolved major product decisions. Report evidence and next steps in Cantonese; do not claim other agents were autonomously launched.
+
+## Worker: start or resume
+
+> I am Agent-ID [ID] assigned to Issue #[NUMBER]. Read the latest `AGENTS.md`, `agents/worker.md`, `specs/vision.md`, `docs/COORDINATION.md` and Issue body/comments. Verify and ACK current Instruction-Revision, work only on the scoped task branch, and post progress to the Issue using `templates/PROGRESS-LOG.md`. If I cannot post, provide the exact comment text marked NOT POSTED. Refresh instructions before major edits or PR.

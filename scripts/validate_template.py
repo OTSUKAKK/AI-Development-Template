@@ -7,10 +7,10 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = [
     'README.md', 'START-HERE.zh-HK.md', 'AGENTS.md',
     'agents/master.md', 'agents/worker.md', 'agents/capabilities.md',
-    'agents/launch-prompts.md', 'specs/project.md', 'specs/architecture.md',
+    'agents/launch-prompts.md', 'specs/vision.md', 'specs/project.md', 'specs/acceptance.md', 'specs/architecture.md', 'ROADMAP.md',
     'memory/STATE.md', 'memory/DECISIONS.md',
-    'templates/TASK.md', 'templates/HANDOFF.md', 'templates/REVIEW.md',
-    'docs/WORKFLOW.md', 'docs/EXISTING-REPOSITORY.md',
+    'templates/TASK.md', 'templates/HANDOFF.md', 'templates/REVIEW.md', 'templates/PROGRESS-LOG.md',
+    'docs/WORKFLOW.md', 'docs/COORDINATION.md', 'docs/EXISTING-REPOSITORY.md',
     'docs/ACCEPTANCE.md', 'docs/SECURITY.md',
     '.github/ISSUE_TEMPLATE/ai-task.yml',
     '.github/PULL_REQUEST_TEMPLATE.md',

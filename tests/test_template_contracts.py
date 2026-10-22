@@ -42,6 +42,23 @@ class TemplateContractTests(unittest.TestCase):
         self.assertIn('id: base_sha', issue_form)
         self.assertIn('Closes #...', pr_form)
 
+    def test_product_vision_and_coordination(self):
+        vision = (ROOT / 'specs/vision.md').read_text(encoding='utf-8')
+        protocol = (ROOT / 'docs/COORDINATION.md').read_text(encoding='utf-8')
+        roadmap = (ROOT / 'ROADMAP.md').read_text(encoding='utf-8')
+        acceptance = (ROOT / 'specs/acceptance.md').read_text(encoding='utf-8')
+        log = (ROOT / 'templates/PROGRESS-LOG.md').read_text(encoding='utf-8')
+        issue = (ROOT / '.github/ISSUE_TEMPLATE/ai-task.yml').read_text(encoding='utf-8')
+        self.assertIn('NOT APPROVED', vision)
+        self.assertIn('Milestone', roadmap)
+        self.assertIn('User Outcomes', acceptance)
+        for token in ['Instruction-Revision','Agent-ID','Issue body','Issue comments']:
+            self.assertIn(token, protocol)
+        self.assertIn('cannot wake', protocol)
+        self.assertIn('Instruction-Revision', log)
+        self.assertIn('id: instruction_revision', issue)
+
+
     def test_existing_repository_guide(self):
         guide = (ROOT / 'docs/EXISTING-REPOSITORY.md').read_text(encoding='utf-8')
         self.assertIn('upstream', guide.lower())

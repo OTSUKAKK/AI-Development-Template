@@ -9,7 +9,7 @@
 1. Create a new GitHub repository from this template (or upload the files to an empty repository).
 2. Keep the new repository **private** until you have reviewed its contents and collaborator access.
 3. Read [START-HERE.zh-HK.md](START-HERE.zh-HK.md) for the Cantonese owner guide.
-4. Complete [`specs/project.md`](specs/project.md), then [`specs/architecture.md`](specs/architecture.md).
+4. Draft [`specs/vision.md`](specs/vision.md) from the owner's intended finished product and obtain owner approval. Then complete [product requirements](specs/project.md), [product acceptance](specs/acceptance.md), [architecture](specs/architecture.md) and [milestone roadmap](ROADMAP.md).
 5. Open an issue for each independently verifiable task using **AI Task**.
 6. Ask the designated Orchestrator to define architecture, acceptance criteria, task dependencies and responsible operators. Each agent or human operator works only on assigned Issues.
 7. Enforce **One Task → One Branch → One Accountable Agent → One Pull Request → Independent Review**. Use `task/<issue-number>-<short-slug>`, record base SHA and path scope, run actual tests and require independent review before merge.
@@ -42,6 +42,12 @@ Scale the number and type of agents to the current project. Human-operated accou
 `Intake → Specify → Design/Contract → Issues → Assign → Implement → PR → CI → Independent Review → Integrate → Status Snapshot`
 
 Instructions: [workflow](docs/WORKFLOW.md), [acceptance](docs/ACCEPTANCE.md), [security](docs/SECURITY.md).
+
+## Vision-led asynchronous collaboration
+
+The owner approves the final product direction once; the Orchestrator plans milestones and technical implementation within that direction. See `specs/vision.md`, `specs/acceptance.md` and `ROADMAP.md`.
+
+GitHub **Issue bodies** are versioned task instructions; GitHub **Issue comments** are Workers' acknowledgments, progress, blockers and handoffs. Workers identify their Agent-ID even if several agents share a GitHub login. Follow [`docs/COORDINATION.md`](docs/COORDINATION.md) and use `templates/PROGRESS-LOG.md`. The Orchestrator reads updates when invoked or triggered by separately authorized scheduling; ordinary chats do not self-wake.
 
 ## Existing repositories, forks and private upstream copies
 

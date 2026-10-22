@@ -41,3 +41,11 @@
 - GitHub 連接工具嘅讀寫能力視乎平台功能及授權；唔可以假設所有 AI 都可以直接將程式碼 Push 上 GitHub。
 - 絕對唔好將 API Key、密碼、Token 或生產資料寫入 GitHub、Issue 或 AI 提示詞。
 - GitHub Free 私人 Repo 嘅強制 Branch Protection／審批能力可能受方案限制；請自行確認可用功能，唔好將普通 PR 當成無法繞過嘅安全關卡。
+
+## 新增：產品藍圖及 AI 非同步通訊
+
+一開始你只需描述想要嘅**最終成品**。總策劃會草擬 `specs/vision.md`，等你確認產品方向，再整理 `specs/acceptance.md`（產品完成標準）同 `ROADMAP.md`（階段目標）。已確認嘅方向唔需要每次新對話再重新解釋。
+
+總策劃透過 **GitHub Issue 內文**發布最新任務，包括 Agent-ID、指令版本號 `Instruction-Revision` 同可修改檔案；Worker 啟動後讀取自己最新 Issue，並喺 **Issue Comments** 用 `templates/PROGRESS-LOG.md` 回報進度。總策劃下次啟動或透過已授權排程執行時，再查看 Log、PR、依賴同里程碑，安排下一輪工作。
+
+**你主要負責：** 第一次確認產品方向、啟動需要人手啟動嘅 AI、檢視階段成果、處理重大決策。你唔使逐個傳達日常任務。普通 ChatGPT 對話結束後唔會自行定時查看 GitHub；如要定時統籌，必須額外設定並授權排程工具。

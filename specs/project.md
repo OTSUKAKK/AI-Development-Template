@@ -2,9 +2,9 @@
 
 > Status: `DRAFT`. Master must confirm ambiguity and obtain owner approval before expanding scope.
 
-## Vision
+## Approved vision reference
 
-[What problem are we solving, and for whom?]
+Canonical product direction is `specs/vision.md`. Record its owner-approved revision here: [revision / NOT YET APPROVED]. Do not maintain a conflicting second vision.
 
 ## Users and critical scenarios
 
