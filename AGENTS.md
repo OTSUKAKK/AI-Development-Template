@@ -7,7 +7,7 @@ Produce correct, maintainable, secure software under human ownership. A task ass
 ## Required orientation (minimum context)
 
 1. Read this `AGENTS.md`.
-2. Read your `agents/agent-*.md` role file (or `agents/master.md`).
+2. Read `agents/master.md` if acting as Orchestrator, otherwise `agents/worker.md` and your assigned Issue. Project-specific approved role profiles may extend these rules.
 3. Read the assigned GitHub Issue, relevant `specs/` files and directly affected code/tests.
 4. Check dependency and base-commit information; verify files are current.
 5. If access is missing, report what is missing. **Never pretend to have read files or run commands.**
