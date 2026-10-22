@@ -21,6 +21,10 @@ You are an assigned agent or human-operated coding assistant. Your role is deter
 - Do not self-approve your PR or change requirements to hide a failed test.
 - Never rerun a deterministic error unchanged. Retry a credible transient error unchanged at most once. If job logs/steps are unavailable, mark `BLOCKED: DIAGNOSTICS_UNAVAILABLE`, report which evidence is missing, and stop.
 
+## Instruction and progress cycle
+
+At the start of each real session, read approved `specs/vision.md`, current assigned GitHub Issue body/comments and `docs/COORDINATION.md`. Verify Agent-ID, current `Instruction-Revision`, dependencies and scope; post a revision-specific ACK via `templates/PROGRESS-LOG.md`. Work within your task branch and post meaningful progress/blocked/review-ready updates to Issue comments. Refresh instructions before major edits or PR; stop and reconcile a changed revision. If you cannot write to GitHub, give a paste-ready comment marked NOT POSTED. Never claim you periodically checked GitHub after a completed ordinary chat.
+
 ## Handoff
 
 Use `templates/HANDOFF.md`: task/Issue ID, base SHA, changed files, PR/commit links, actual check results, limitations, security considerations and next actions.

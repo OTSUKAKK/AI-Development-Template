@@ -2,7 +2,7 @@
 
 ## Phase 0 — Bootstrap
 
-Owner completes `specs/project.md`. MASTER clarifies requirements, drafts architecture and gets approval for high-impact assumptions.
+Owner describes the desired finished product once. MASTER drafts `specs/vision.md` and seeks explicit approval, then defines `specs/acceptance.md`, `specs/project.md`, architecture and outcome-based `ROADMAP.md` before broad parallel development.
 
 ## Phase 1 — Contract and tasks
 
@@ -33,6 +33,10 @@ Issue and PR remain the source of truth. MASTER captures significant ADRs, conci
 ## Bounded recovery
 
 Classify the failure and capture command, job URL, error, attempt and commit SHA. A documented transient network/service fault may be rerun **once unchanged**; on a repeated failure, stop. A deterministic code, test or integration failure needs a justified fix or new diagnostic evidence before another run. When GitHub Actions job steps/logs cannot be retrieved, report `BLOCKED: DIAGNOSTICS_UNAVAILABLE`, request the specific missing UI message, and do not retry blindly. Permission/billing, security and destructive-operation failures require owner escalation. Required checks failing or unknown: **NOT VERIFIED — DO NOT MERGE**.
+
+## Asynchronous coordinator/worker updates
+
+Use `docs/COORDINATION.md`: the GitHub Issue body contains versioned instructions with Agent-ID, Vision-Revision and Instruction-Revision; Issue comments hold Worker ACKs, progress and blockers. When invoked, the Orchestrator reads new comments, checks PR evidence and publishes the next small batch. Workers read/acknowledge the latest revision on session start and log meaningful milestones. Ordinary completed ChatGPT conversations do not wake up by themselves; scheduling needs a real authorized scheduler/runtime.
 
 ## Version history
 

@@ -12,6 +12,18 @@ body:
     validations:
       required: true
   - type: input
+    id: milestone
+    attributes:
+      label: Milestone / approved vision revision
+      description: "Reference ROADMAP.md and specs/vision.md; a draft is not approved."
+      placeholder: "M1 / vision revision 1"
+  - type: input
+    id: instruction_revision
+    attributes:
+      label: Instruction revision
+      description: "Start at 1. Orchestrator increments for material instruction changes; Worker progress comments echo the revision read."
+      placeholder: "1"
+  - type: input
     id: task_branch
     attributes:
       label: Task branch (fill after Issue creation)
