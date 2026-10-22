@@ -1,7 +1,7 @@
 # AI Task — Issue template reference
 
 **Goal:** [One independently verifiable outcome]  
-**Assigned operator/agent:** [A / B / C / D / MASTER]  
+**Assigned operator/agent:** [GitHub username, agent ID or Unassigned]  
 **Risk:** low / medium / high  
 **Depends on:** [Issue #...]  
 **Base commit / spec version:** [SHA / link]

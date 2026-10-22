@@ -1,4 +1,4 @@
-# Human-operated Multi-AI Workflow
+# Scalable Multi-Agent Engineering Workflow
 
 ## Phase 0 — Bootstrap
 
@@ -8,25 +8,31 @@ Owner completes `specs/project.md`. MASTER clarifies requirements, drafts archit
 
 MASTER records stable interfaces, splits work into small GitHub Issues using **AI Task**, adds blockers/dependencies and defines independent acceptance evidence. Task Issues are canonical; `memory/STATE.md` is a snapshot only.
 
+## Required workflow invariant
+
+**One Task → One Branch → One Accountable Agent → One Pull Request → Independent Review.**
+
+A GitHub account identifies an operator, while a task branch isolates proposed changes. Different accounts still require branches; one account can operate several task branches. Create an Issue first, then a fresh branch `task/<issue-number>-<short-slug>` from the recorded base SHA. Record one accountable operator, scoped paths, dependencies, reviewer and acceptance criteria in the Issue. Never use permanent agent branches or write to `main` directly.
+
 ## Phase 2 — Dispatch
 
-One operator per Issue. A/B/C/D launch separate ChatGPT sessions as themselves (never share credentials). Each verifies actual access to current files. Parallelize only if code paths and interfaces are non-conflicting. A task may require a separate branch or worktree if the operator's local tooling supports it.
+Assign **one accountable agent/operator per Issue** based on capability, permission and capacity. Human-operated accounts require direct operator action. Before parallel dispatch, compare the allowed write paths of all active Issues and PRs; check shared interface contracts too. If paths overlap, explicitly split ownership, sequence the work, or assign one integrator. Do not race to write a shared file. A worker without permission to create a task branch hands off a patch instead. Use separate worktrees/clones for simultaneous local editing.
 
 ## Phase 3 — Implement
 
-Define acceptance tests, make scoped changes, run commands where tools exist. Chat-only agents supply reviewable code and label tests not run until a human executes them. Record risk and surprises.
+On the designated task branch, confirm base SHA and allowed/forbidden paths, define tests, implement the smallest scoped change and run available checks. Never edit `main` or another task's branch. For scope expansions, obtain Orchestrator approval and update the Issue first. Chat-only agents supply reviewable patches and label tests NOT RUN. Record actual evidence and changed files.
 
 ## Phase 4 — Review and integrate
 
-Open PR with standardized evidence. CI executes checks; independent reviewer checks requirement coverage, changed paths, vulnerabilities and tests. Failed tasks return to issue owner. Merge only with owner's approval under the repository's actual protection settings. Do not merge for cosmetic green indicators.
+Open **one PR per Issue** with responsible agent, branch/base SHA, changed-path list, tests and intended independent reviewer. The reviewer checks acceptance, security, interface compatibility and overlaps with still-open PRs; mergeability alone does not prove logical compatibility. Rebase/update and retest affected changes after other tasks merge. A failed or inconclusive required check blocks verification and merge. Obtain owner approval under actual repository protection settings.
 
 ## Phase 5 — Record and resume
 
-Issue and PR remain the source of truth. MASTER captures significant ADRs, concise `memory/STATE.md` and handoffs. When any agent starts a new chat, refresh from GitHub first. Don't load every historical file if not relevant.
+Issue and PR remain the source of truth. MASTER captures significant ADRs, concise `memory/STATE.md` and handoffs. When any agent starts a new session, refresh from GitHub first. Don't load every historical file if not relevant.
 
 ## Bounded recovery
 
-Allow at most two targeted fix attempts per failure by default, then escalate to MASTER. The number is a team policy, not a GitHub-enforced limit. Categorize root cause and keep evidence. Never auto-retry production/destructive operations.
+Classify the failure and capture command, job URL, error, attempt and commit SHA. A documented transient network/service fault may be rerun **once unchanged**; on a repeated failure, stop. A deterministic code, test or integration failure needs a justified fix or new diagnostic evidence before another run. When GitHub Actions job steps/logs cannot be retrieved, report `BLOCKED: DIAGNOSTICS_UNAVAILABLE`, request the specific missing UI message, and do not retry blindly. Permission/billing, security and destructive-operation failures require owner escalation. Required checks failing or unknown: **NOT VERIFIED — DO NOT MERGE**.
 
 ## Version history
 

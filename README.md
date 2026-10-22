@@ -1,8 +1,8 @@
-# Five-Agent Software Engineering Template
+# AI Software Engineering Collaboration Template
 
-**For one ChatGPT Plus project owner and four independently operated ChatGPT Free accounts.**
+**A model-agnostic, team-size-independent operating system for coordinating software development with human operators and AI assistants.**
 
-> This template is a set of engineering agreements and GitHub workflows, **not** an autonomous system that can log in to or control other people's ChatGPT accounts.
+> This template defines engineering agreements and GitHub workflows; it is **not** an autonomous controller of other people's accounts. Supported tools, access and automation depend on the chosen operators and runtimes.
 
 ## Quick start
 
@@ -11,8 +11,8 @@
 3. Read [START-HERE.zh-HK.md](START-HERE.zh-HK.md) for the Cantonese owner guide.
 4. Complete [`specs/project.md`](specs/project.md), then [`specs/architecture.md`](specs/architecture.md).
 5. Open an issue for each independently verifiable task using **AI Task**.
-6. Ask Plus to create architecture, acceptance criteria and dependency order; have each friend operate their own ChatGPT account and work only on an assigned issue.
-7. Make all code changes via a feature branch and Pull Request. Run actual tests and require an independent review before merge.
+6. Ask the designated Orchestrator to define architecture, acceptance criteria, task dependencies and responsible operators. Each agent or human operator works only on assigned Issues.
+7. Enforce **One Task → One Branch → One Accountable Agent → One Pull Request → Independent Review**. Use `task/<issue-number>-<short-slug>`, record base SHA and path scope, run actual tests and require independent review before merge.
 
 ## Source of truth
 
@@ -31,16 +31,21 @@
 
 ## Agent roles
 
-- **MASTER (Plus):** planning, architecture, task assignment, critical code, integration coordination and final recommendation. Must not self-exempt from review.
-- **A / B / C / D (Free):** flexible implementer, integrator, tester or reviewer. Responsibilities come from the current Issue, **not** from a permanent silo.
+- **Orchestrator:** planning, architecture, task assignment, escalation and integration coordination. May contribute difficult code but cannot self-approve.
+- **Worker agents / operators:** implementation, QA, integration, documentation or review according to the assigned Issue, not fixed identity.
+- **Independent reviewer:** checks evidence and acceptance criteria without relying solely on the implementer's claim.
 
-Each account is operated by its owner. The Plus subscription does not confer remote control, API access or higher usage limits to the other accounts.
+Scale the number and type of agents to the current project. Human-operated accounts require human action unless an explicitly authorized integration provides automation.
 
 ## Working cycle
 
 `Intake → Specify → Design/Contract → Issues → Assign → Implement → PR → CI → Independent Review → Integrate → Status Snapshot`
 
 Instructions: [workflow](docs/WORKFLOW.md), [acceptance](docs/ACCEPTANCE.md), [security](docs/SECURITY.md).
+
+## Existing repositories, forks and private upstream copies
+
+Do **not** replace existing application files with this template. See [existing-repository onboarding](docs/EXISTING-REPOSITORY.md) for a non-destructive, review-first installation and upstream-sync policy. Retain the original project's license, contributor guidance, CI and commit history.
 
 ## Language policy
 

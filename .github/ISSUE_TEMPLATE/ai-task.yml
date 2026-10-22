@@ -3,20 +3,29 @@ description: "Scoped work item with testable acceptance and handoff"
 title: "[TASK] "
 labels: []
 body:
-  - type: dropdown
+  - type: input
     id: assignee_role
     attributes:
-      label: Target agent (operator)
-      description: Assignment is provisional until owner confirms it.
-      options:
-        - A
-        - B
-        - C
-        - D
-        - MASTER
-        - Unassigned
+      label: Assigned operator or agent ID
+      description: May be a GitHub username, runtime ID, or Unassigned. Assignment is provisional until the owner confirms it.
+      placeholder: "Unassigned"
     validations:
       required: true
+  - type: input
+    id: task_branch
+    attributes:
+      label: Task branch (fill after Issue creation)
+      description: "Fresh branch per Issue, such as task/<issue-number>-<short-slug>."
+      placeholder: "task/123-login-ui"
+    validations:
+      required: false
+  - type: input
+    id: base_sha
+    attributes:
+      label: Approved base commit SHA (fill before editing)
+      placeholder: "Commit SHA"
+    validations:
+      required: false
   - type: textarea
     id: objective
     attributes:
@@ -32,8 +41,9 @@ body:
   - type: textarea
     id: scope
     attributes:
-      label: Allowed / forbidden paths
-      placeholder: "Allowed: ... / Forbidden: ..."
+      label: Allowed / forbidden paths and overlap
+      description: "Check all active task scopes for shared writable paths before parallel dispatch."
+      placeholder: "Allowed: ... / Forbidden: ... / Overlapping tasks: none or #..."
     validations:
       required: true
   - type: textarea

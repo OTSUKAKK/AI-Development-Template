@@ -1,13 +1,16 @@
-# Agent Capabilities — Calibrate with evidence
+# Agent Capability Registry
 
-Do not assume different Free accounts have identical quotas, tools or skill. Reassess per project and periodically with real work.
+The Orchestrator uses this **optional, expandable** registry to route work. There is no minimum or maximum number of agents in this template. Every entry describes an available operator or approved automation identity; it does not grant permissions.
 
-| Agent | Operator | Current access/tools | Proven strengths | Limitations/quota | First-pass acceptance | Last reviewed |
+| Agent ID | Operator / runtime | Available tools and GitHub rights | Verified strengths | Quota / availability | Recent evidence | Last checked |
 | --- | --- | --- | --- | --- | --- | --- |
-| MASTER | Project owner (Plus) | Confirm | Architecture / escalation (initial) | Confirm | N/A | TODO |
-| A | Collaborator A (Free) | Confirm | Unknown | Confirm | Unknown | TODO |
-| B | Collaborator B (Free) | Confirm | Unknown | Confirm | Unknown | TODO |
-| C | Collaborator C (Free) | Confirm | Unknown | Confirm | Unknown | TODO |
-| D | Collaborator D (Free) | Confirm | Unknown | Confirm | Unknown | TODO |
+| [orchestrator] | [human or AI runtime] | [confirmed access] | [measured] | [budget] | [PR or Issue URL] | [date] |
+| [worker-id] | [human-operated account or runtime] | [confirmed access] | [measured] | [budget] | [PR or Issue URL] | [date] |
 
-Routing considerations: dependency criticality, independently verified outcomes, rework count, code ownership conflicts, current capacity, human availability and risk. Never store passwords or model account tokens here.
+Add or remove rows as actual access changes. Do not assume model subscription tier, account, nickname or role proves coding ability. Assignments must be backed by a scoped GitHub Issue and independently reviewable evidence.
+
+## Routing policy
+
+Consider dependency order, severity, independent review availability, code ownership overlap, operator availability, cost ceilings and prior observed reliability.
+
+Do not store passwords, session tokens, personal account credentials or private prompts here.
