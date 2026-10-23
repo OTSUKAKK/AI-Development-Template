@@ -59,6 +59,27 @@ class TemplateContractTests(unittest.TestCase):
         self.assertIn('id: instruction_revision', issue)
 
 
+
+    def test_agent_sizing_and_per_worker_prompts(self):
+        master = (ROOT / 'agents/master.md').read_text(encoding='utf-8')
+        prompts = (ROOT / 'agents/launch-prompts.md').read_text(encoding='utf-8')
+        roster = (ROOT / 'agents/capabilities.md').read_text(encoding='utf-8')
+        protocol = (ROOT / 'docs/COORDINATION.md').read_text(encoding='utf-8')
+        owner = (ROOT / 'START-HERE.zh-HK.md').read_text(encoding='utf-8')
+        task = (ROOT / 'templates/TASK.md').read_text(encoding='utf-8')
+        for token in ['recommended_active_workers', 'confirmed_available_workers',
+                      'assigned_active_workers', 'paste-ready launch prompt']:
+            self.assertIn(token, master)
+        for token in ['[REPOSITORY]', '[ID]', '[ISSUE-URL]', '[ROLE]',
+                      'one distinct launch prompt']:
+            self.assertIn(token, prompts)
+        self.assertIn('AWAITING_LAUNCH', roster)
+        self.assertIn('First-time team provisioning', protocol)
+        self.assertIn('shared', protocol)
+        self.assertIn('唔需要一開始自行決定', owner)
+        self.assertIn('Instruction-Revision', task)
+
+
     def test_existing_repository_guide(self):
         guide = (ROOT / 'docs/EXISTING-REPOSITORY.md').read_text(encoding='utf-8')
         self.assertIn('upstream', guide.lower())

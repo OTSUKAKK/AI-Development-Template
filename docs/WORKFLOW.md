@@ -14,6 +14,11 @@ MASTER records stable interfaces, splits work into small GitHub Issues using **A
 
 A GitHub account identifies an operator, while a task branch isolates proposed changes. Different accounts still require branches; one account can operate several task branches. Create an Issue first, then a fresh branch `task/<issue-number>-<short-slug>` from the recorded base SHA. Record one accountable operator, scoped paths, dependencies, reviewer and acceptance criteria in the Issue. Never use permanent agent branches or write to `main` directly.
 
+## Phase 1.5 — Size the active team and prepare chat launch prompts
+
+After the owner approves the product direction and the next ready milestone is understood, MASTER recommends how many **active** Workers are useful now, based on dependency-ready work, shared paths/interfaces, reviewer capacity and cost/quota. Verify the existing roster in `agents/capabilities.md` or confirm actual available chats/operators with the owner **once** if missing. Assign at most confirmed capacity, then publish each real Issue and a **per-Agent copy-paste launch prompt** (repo, Agent-ID, Issue URL, provisional role). Owner launches the conversations; Worker ACKs prove activation. Re-evaluate staffing each later round instead of permanently fixing A/B/C specialties or repeatedly asking about unchanged availability.
+
+
 ## Phase 2 — Dispatch
 
 Assign **one accountable agent/operator per Issue** based on capability, permission and capacity. Human-operated accounts require direct operator action. Before parallel dispatch, compare the allowed write paths of all active Issues and PRs; check shared interface contracts too. If paths overlap, explicitly split ownership, sequence the work, or assign one integrator. Do not race to write a shared file. A worker without permission to create a task branch hands off a patch instead. Use separate worktrees/clones for simultaneous local editing.

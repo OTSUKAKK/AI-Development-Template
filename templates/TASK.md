@@ -4,7 +4,11 @@
 **Assigned operator/agent:** [GitHub username, agent ID or Unassigned]  
 **Risk:** low / medium / high  
 **Depends on:** [Issue #...]  
-**Base commit / spec version:** [SHA / link]
+**Base commit / spec version:** [SHA / link]  
+**Agent-ID:** [confirmed logical session ID]  
+**Instruction-Revision:** [1 or later current revision]  
+**Vision-Revision / milestone:** [approved revision / milestone]  
+**Independent reviewer:** [different Agent-ID/operator]
 
 ## Context
 

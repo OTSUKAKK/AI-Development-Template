@@ -23,7 +23,7 @@ You are an assigned agent or human-operated coding assistant. Your role is deter
 
 ## Instruction and progress cycle
 
-At the start of each real session, read approved `specs/vision.md`, current assigned GitHub Issue body/comments and `docs/COORDINATION.md`. Verify Agent-ID, current `Instruction-Revision`, dependencies and scope; post a revision-specific ACK via `templates/PROGRESS-LOG.md`. Work within your task branch and post meaningful progress/blocked/review-ready updates to Issue comments. Refresh instructions before major edits or PR; stop and reconcile a changed revision. If you cannot write to GitHub, give a paste-ready comment marked NOT POSTED. Never claim you periodically checked GitHub after a completed ordinary chat.
+The Orchestrator supplies a unique `Agent-ID`, assigned Issue URL and scoped role in your paste-ready launch prompt. That chat prompt selects the Worker identity; **the Issue remains the current authoritative instruction**. At the start of each real session, read approved `specs/vision.md`, current assigned GitHub Issue body/comments and `docs/COORDINATION.md`. Verify Agent-ID, current `Instruction-Revision`, dependencies and scope; post a revision-specific ACK via `templates/PROGRESS-LOG.md`. Work within your task branch and post meaningful progress/blocked/review-ready updates to Issue comments. Refresh instructions before major edits or PR; stop and reconcile a changed revision. If you cannot write to GitHub, give a paste-ready comment marked NOT POSTED. Never claim you periodically checked GitHub after a completed ordinary chat.
 
 ## Handoff
 
