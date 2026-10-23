@@ -8,7 +8,7 @@
 
 1. Create a new GitHub repository from this template (or upload the files to an empty repository).
 2. Keep the new repository **private** until you have reviewed its contents and collaborator access.
-3. Read [START-HERE.zh-HK.md](START-HERE.zh-HK.md) for the Cantonese owner guide.
+3. Read [START-HERE.zh-HK.md](START-HERE.zh-HK.md) once for the Cantonese owner guide. For future sessions, paste the minimal GitHub-URL Orchestrator launcher from [agents/launch-prompts.md](agents/launch-prompts.md).
 4. Draft [`specs/vision.md`](specs/vision.md) from the owner's intended finished product and obtain owner approval. Then complete [product requirements](specs/project.md), [product acceptance](specs/acceptance.md), [architecture](specs/architecture.md) and [milestone roadmap](ROADMAP.md).
 5. Open an issue for each independently verifiable task using **AI Task**.
 6. Ask the designated Orchestrator to define architecture, acceptance criteria, task dependencies and responsible operators. Each agent or human operator works only on assigned Issues.
@@ -42,6 +42,12 @@ Scale the number and type of agents to the current project. Human-operated accou
 `Intake → Specify → Design/Contract → Issues → Assign → Implement → PR → CI → Independent Review → Integrate → Status Snapshot`
 
 Instructions: [workflow](docs/WORKFLOW.md), [acceptance](docs/ACCEPTANCE.md), [security](docs/SECURITY.md).
+
+## One-line coordinator startup
+
+Once a repository has current governance, you can simply say: `擔任此 Repo 嘅 Chief Orchestrator：[GITHUB_REPOSITORY_URL]。請按 Repo 最新規則繼續已獲授權嘅工作，評估 Worker 人數並產生各自啟動提示詞；正式發布要我明確批准。`
+
+This is a **pointer to real repository instructions, not an authority override or background agent**. The coordinator verifies project-specific source permissions, reads current GitHub state, executes authorized work, and asks for actual owner approval of a formal release. See [the full launch prompt and fallback](agents/launch-prompts.md).
 
 ## Vision-led asynchronous collaboration
 

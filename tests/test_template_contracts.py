@@ -80,6 +80,21 @@ class TemplateContractTests(unittest.TestCase):
         self.assertIn('Instruction-Revision', task)
 
 
+    def test_repo_url_minimal_orchestrator_bootstrap(self):
+        launch = (ROOT / 'agents/launch-prompts.md').read_text(encoding='utf-8')
+        master = (ROOT / 'agents/master.md').read_text(encoding='utf-8')
+        agents = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
+        setup = (ROOT / 'docs/SETUP.md').read_text(encoding='utf-8')
+        owner = (ROOT / 'START-HERE.zh-HK.md').read_text(encoding='utf-8')
+        self.assertIn('[GITHUB_REPOSITORY_URL]', launch)
+        self.assertIn('Minimal Orchestrator launch', launch)
+        self.assertIn('individualized Worker prompts', launch)
+        self.assertIn('Repository-driven bootstrap', master)
+        self.assertIn('Formal public releases require explicit product-owner approval', agents)
+        self.assertIn('one-line URL-based owner prompt', setup)
+        self.assertIn('平日只需一句啟動', owner)
+
+
     def test_existing_repository_guide(self):
         guide = (ROOT / 'docs/EXISTING-REPOSITORY.md').read_text(encoding='utf-8')
         self.assertIn('upstream', guide.lower())
