@@ -49,6 +49,10 @@ The owner approves the final product direction once; the Orchestrator plans mile
 
 GitHub **Issue bodies** are versioned task instructions; GitHub **Issue comments** are Workers' acknowledgments, progress, blockers and handoffs. Workers identify their Agent-ID even if several agents share a GitHub login. Follow [`docs/COORDINATION.md`](docs/COORDINATION.md) and use `templates/PROGRESS-LOG.md`. The Orchestrator reads updates when invoked or triggered by separately authorized scheduling; ordinary chats do not self-wake.
 
+## Starting separate Worker chats
+
+The Orchestrator first **recommends a useful active Worker count** from the next ready milestone, then verifies the owner's actual available AI chats/operators and their tools in `agents/capabilities.md`. It may choose fewer Workers than are available. For each assigned Worker, it creates a real Issue and gives the owner a **unique, copy-ready launch prompt** containing the repository, Agent-ID and Issue link. The owner starts each chat manually; the Worker reads the latest Issue and reports progress there. Roles and worker count are reconsidered every round, not fixed for the whole product. Multiple conversations on one Plus account share that account's usage limits.
+
 ## Existing repositories, forks and private upstream copies
 
 Do **not** replace existing application files with this template. See [existing-repository onboarding](docs/EXISTING-REPOSITORY.md) for a non-destructive, review-first installation and upstream-sync policy. Retain the original project's license, contributor guidance, CI and commit history.
