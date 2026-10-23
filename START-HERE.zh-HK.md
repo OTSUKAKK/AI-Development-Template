@@ -8,6 +8,16 @@
 2. 喺 GitHub `Settings → General` 將 Repository 設定為 **Template repository**（需要足夠權限）。
 3. 之後每次開始新軟件，只需按 **Use this template** 建立新 Repository，唔需要重新上傳整套規則。
 
+## 平日只需一句啟動（推薦）
+
+將通用規則保存喺 Repo 後，你唔需要每次貼幾千字。新開統籌 AI 對話，只需貼：
+
+> 擔任此 Repo 嘅 Chief Orchestrator：[GITHUB_REPOSITORY_URL]。讀取 Repo 最新規則、批准紀錄及 GitHub 工作狀態，自主繼續已獲授權嘅開發；判斷今輪需要幾多個 Worker 並產生各自可直接貼入新對話嘅專屬提示詞。正式發布要我明確批准。
+
+統籌會按 Repo 保存嘅規則分工；唔會因為一句啟動詞就獲得 GitHub 權限。若無法讀取 Repo，必須明確講出缺少嘅連接／檔案；如未批准產品藍圖，仍然需要你首次批准。你只要啟動相應 Worker 對話，佢哋依靠 GitHub Issue 傳遞最新指令。
+
+**正式發布同普通 PR Merge 唔同：** 經過必需驗證後，統籌可以建議批准／暫緩，但正式公開發布仍要你明確批准及遵守項目獨立發布關卡。呢段長指南只用作第一次導入同疑難排解，唔需要逐次複製。
+
 ## 每一個新軟件項目
 
 1. 喺 `specs/project.md` 填寫目標、使用者、功能、非功能要求及成功標準。
