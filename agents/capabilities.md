@@ -17,6 +17,12 @@ Confirm with the owner how many separate chats/operators can **actually** be lau
 
 Record per Agent-ID whether `AVAILABLE`, `ASSIGNED`, `AWAITING_LAUNCH` or `UNAVAILABLE`, the latest assigned Issue URL, and a date/real check reference when known. Do not invent concurrent availability. The Orchestrator may use fewer agents than the owner offers. No minimum of 3 Workers is required; specialize only provisionally and rebalance after evidence from completed Issues. Preserve an independent reviewer for substantive PRs.
 
+## Execution capability (do not conflate a model name with a runtime)
+
+For each Agent/runner, record `Execution-Mode` eligibility (`NATIVE_SUBAGENT` / `EXTERNAL_CHAT` / direct), the **observed tool/interface that can actually invoke the delegate**, delegated scope, GitHub write/patch handoff capability, sandbox isolation, quota/cost, and last confirmed invocation/evidence. A missing, unavailable or untested invocation interface is `NATIVE_UNVERIFIED`; **never** auto-classify Codex, ChatGPT, Plus or a named model as a working subagent runtime.
+
+Distinguish a native run ID/verified callback from a human-operated chat awaiting launch. Owner-provided chat capacity is needed only for `EXTERNAL_CHAT`. Multiple Plus conversations still share account quotas; native subagents also consume their runtime's actual allowance. Do not embed tokens or sensitive internal prompts. See `docs/AGENT-EXECUTION-MODES.md`.
+
 ## Routing policy
 
 Consider dependency order, severity, independent review availability, code ownership overlap, operator availability, cost ceilings and prior observed reliability.
