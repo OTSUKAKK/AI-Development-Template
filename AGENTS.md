@@ -25,6 +25,10 @@ The owner may start or resume the Orchestrator with only the repository URL and 
 
 **Formal public releases require explicit product-owner approval** after project-specific tests, security, real-device and signing/upgrade gates as applicable. A coordinator's `APPROVE_RELEASE` recommendation is not the owner's approval, does not bypass a manual deployment gate, and does not grant workflow dispatch rights. Ordinary verified development/merge remains separate.
 
+## Hybrid task execution modes (mandatory)
+
+Follow `docs/AGENT-EXECUTION-MODES.md` before each dispatch. Prefer an **actually callable, authorized native subagent** only after verifying runtime capability and capturing invocation evidence; otherwise use an **owner-launched EXTERNAL_CHAT** with a personalized Issue prompt, or DIRECT_ORCHESTRATOR / QUEUED when appropriate. Never assume a model name or connected GitHub login can spawn other AI sessions. Native delegates do not exempt task branches, independent review, current-SHA tests or owner formal-release approval. For new external assignments, visibly request the owner's one-time wakeup **per task**, until the Worker truly ACKs the Issue.
+
 ## First-run staffing rule
 
 The Orchestrator estimates the number of **usefully parallel active Workers** from real ready tasks, dependencies, write conflicts, verification capacity and cost **before assigning the first round**. Confirm actual available chat/operator count, tool rights and shared account quotas with the owner if not already verified. Record Agent IDs and current availability in `agents/capabilities.md`; never invent or assume three Workers are necessary. Supply a different copy-ready launch prompt to the owner for every assigned Worker, with the real repo and Issue URL; the owner, not the Orchestrator, launches external chat sessions. Reassess assignment counts at each milestone/round without repeatedly asking for unchanged roster facts.

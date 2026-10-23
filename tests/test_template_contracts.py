@@ -95,6 +95,21 @@ class TemplateContractTests(unittest.TestCase):
         self.assertIn('平日只需一句啟動', owner)
 
 
+    def test_hybrid_dispatch_contract(self):
+        mode = (ROOT / 'docs/AGENT-EXECUTION-MODES.md').read_text(encoding='utf-8')
+        master = (ROOT / 'agents/master.md').read_text(encoding='utf-8')
+        protocol = (ROOT / 'docs/COORDINATION.md').read_text(encoding='utf-8')
+        prompt = (ROOT / 'agents/launch-prompts.md').read_text(encoding='utf-8')
+        for token in ['NATIVE_SUBAGENT', 'EXTERNAL_CHAT', 'DIRECT_ORCHESTRATOR',
+                      'QUEUED', 'WAITING_FOR_OWNER_WAKEUP', 'Run-Reference',
+                      'independent review']:
+            self.assertIn(token, mode.lower() if token == 'independent review' else mode)
+        self.assertIn('actual callable native subagent', master)
+        self.assertIn('Execution-Mode:', protocol)
+        self.assertIn('OWNER ACTION REQUIRED', prompt)
+        self.assertIn('docs/AGENT-EXECUTION-MODES.md', (ROOT / 'AGENTS.md').read_text(encoding='utf-8'))
+
+
     def test_existing_repository_guide(self):
         guide = (ROOT / 'docs/EXISTING-REPOSITORY.md').read_text(encoding='utf-8')
         self.assertIn('upstream', guide.lower())

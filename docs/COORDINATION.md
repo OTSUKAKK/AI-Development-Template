@@ -28,12 +28,20 @@ The Orchestrator publishes task instructions to GitHub, Workers read assigned Is
 
 **Example:** If the next milestone offers two safely independent tasks and a third activity depends on their PRs, recommend two active implementers (plus reviewer coverage) rather than assigning three competing edits. If a single Plus account runs both chats, remember their usage budget is shared. Different ChatGPT chats do not exchange messages directly.
 
+## Hybrid delegation overrides the external-only launch steps above
+
+Apply `docs/AGENT-EXECUTION-MODES.md`: classify each task as `NATIVE_SUBAGENT`, `EXTERNAL_CHAT`, `DIRECT_ORCHESTRATOR` or `QUEUED` **based on real callable tools and authorization**. The earlier "Owner opens each selected chat" steps apply **only to EXTERNAL_CHAT**; native invocations require actual run evidence and can start without owner wakeup. For each new external task, prominently notify the owner and supply the real Issue-linked prompt; keep `WAITING_FOR_OWNER_WAKEUP` until verified ACK. Preserve task contracts and independent review. Issue `Execution-Mode` and activation evidence are required even when there is no native runner.
+
 ## Instruction fields in the GitHub Issue body
 
 ```text
 Protocol: Agent-Coordination/v1
 Issue: #<number>
 Agent-ID: <registered agent ID>
+Execution-Mode: NATIVE_SUBAGENT | EXTERNAL_CHAT | DIRECT_ORCHESTRATOR | QUEUED
+Launcher: orchestrator-runtime | owner | orchestrator | none
+Activation-State: AWAITING_RUNTIME_START | WAITING_FOR_OWNER_WAKEUP | RUNNING | COMPLETE | BLOCKED | NOT_STARTED
+Run-Reference: <verified invocation/run URL or none>
 Vision-Revision: <approved revision>
 Milestone: M1
 Instruction-Revision: 1
@@ -80,4 +88,4 @@ When **actively invoked or triggered by an authorized scheduler**:
 5. Summarize usable product outcomes, blockers, new assignments and decisions required in Cantonese. Update ROADMAP.md at milestones and memory/STATE.md only as a snapshot.
 6. Ask the owner only about product purpose, major UX/scope trade-offs, budget/privacy or high-risk approvals. Routine technical decisions should not require repeated owner guidance.
 
-Silence from a human-operated account is not proof of a crash. Report WAITING_FOR_OPERATOR if that Agent has not been relaunched. Scheduling itself is **not enabled by this template**; it needs separately authorized tooling.
+A task may be marked RUNNING only after observable native invocation or actual EXTERNAL_CHAT ACK, not simply Issue creation. Silence from a human-operated account is not proof of a crash. Report WAITING_FOR_OPERATOR if that Agent has not been relaunched. Scheduling itself is **not enabled by this template**; it needs separately authorized tooling.
