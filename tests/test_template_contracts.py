@@ -104,7 +104,7 @@ class TemplateContractTests(unittest.TestCase):
                       'QUEUED', 'WAITING_FOR_OWNER_WAKEUP', 'Run-Reference',
                       'independent review']:
             self.assertIn(token, mode.lower() if token == 'independent review' else mode)
-        self.assertIn('actual callable native subagent', master)
+        self.assertIn('real available delegate/subagent invocation tools', master)
         self.assertIn('Execution-Mode:', protocol)
         self.assertIn('OWNER ACTION REQUIRED', prompt)
         self.assertIn('docs/AGENT-EXECUTION-MODES.md', (ROOT / 'AGENTS.md').read_text(encoding='utf-8'))
