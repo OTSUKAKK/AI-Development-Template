@@ -27,9 +27,13 @@ Assign **one accountable agent/operator per Issue** based on capability, permiss
 
 On the designated task branch, confirm base SHA and allowed/forbidden paths, define tests, implement the smallest scoped change and run available checks. Never edit `main` or another task's branch. For scope expansions, obtain Orchestrator approval and update the Issue first. Chat-only agents supply reviewable patches and label tests NOT RUN. Record actual evidence and changed files.
 
+## Merge permissions and approval
+
+`docs/MERGE-AUTHORITY.md` is the canonical decision table. GitHub write permission alone does not grant merge authority. Require a documented standing owner delegation for routine low-risk integration, otherwise obtain owner per-PR approval; high-risk merges and all formal releases have separate owner approval. The current GitHub Free quota and branch-protection limitations are deferred, not repaired, and cannot be silently treated as passing checks.
+
 ## Phase 4 — Review and integrate
 
-Open **one PR per Issue** with responsible agent, branch/base SHA, changed-path list, tests and intended independent reviewer. The reviewer checks acceptance, security, interface compatibility and overlaps with still-open PRs; mergeability alone does not prove logical compatibility. Rebase/update and retest affected changes after other tasks merge. A failed or inconclusive required check blocks verification and merge. Obtain owner approval under actual repository protection settings.
+Open **one PR per Issue** with responsible agent, branch/base SHA, changed-path list, tests and intended independent reviewer. The reviewer checks acceptance, security, interface compatibility and overlaps with still-open PRs; mergeability alone does not prove logical compatibility. Rebase/update and retest affected changes after other tasks merge. A failed or inconclusive required check blocks VERIFIED status and normal merge. See the narrow, owner-approved low-risk documentation-only exception in `docs/MERGE-AUTHORITY.md`; an exceptional merge must retain NOT VERIFIED status for the waived gate and can never be described as CI PASS. Obtain owner approval under actual repository protection settings.
 
 ## Phase 5 — Record and resume
 
