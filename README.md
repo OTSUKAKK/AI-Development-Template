@@ -14,7 +14,7 @@ The first authorized Orchestrator run follows [the repository audit protocol](do
 2. Keep the new repository **private** until you have reviewed its contents and collaborator access.
 3. Read [START-HERE.zh-HK.md](START-HERE.zh-HK.md) once for the Cantonese owner guide. For future sessions, paste the minimal GitHub-URL Orchestrator launcher from [agents/launch-prompts.md](agents/launch-prompts.md).
 4. Draft [`specs/vision.md`](specs/vision.md) from the owner's intended finished product and obtain owner approval. Then complete [product requirements](specs/project.md), [product acceptance](specs/acceptance.md), [architecture](specs/architecture.md) and [milestone roadmap](ROADMAP.md).
-5. Open an issue for each independently verifiable task using **AI Task**.
+5. Run the first authorized [repository audit](docs/REPOSITORY-AUDIT.md) and establish a deduplicated backlog Issue for every confirmed independently actionable improvement, distinguishing TRIAGED from PROPOSED investigations. Then select only a manageable READY batch.
 6. Ask the designated Orchestrator to define architecture, acceptance criteria, task dependencies and responsible operators. Each agent or human operator works only on assigned Issues.
 7. Enforce **One Task → One Branch → One Accountable Agent → One Pull Request → Independent Review**. Use `task/<issue-number>-<short-slug>`, record base SHA and path scope, run actual tests and require independent review before merge.
 
