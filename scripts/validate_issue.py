@@ -15,7 +15,8 @@ LAUNCHERS = {"NATIVE_SUBAGENT": "orchestrator-runtime", "EXTERNAL_CHAT": "owner"
              "DIRECT_ORCHESTRATOR": "orchestrator", "QUEUED": "none"}
 ACTIVATION = {"NOT_STARTED", "AWAITING_RUNTIME_START", "WAITING_FOR_OWNER_WAKEUP",
               "RUNNING", "COMPLETE", "BLOCKED"}
-STATES = {"READY", "IN_PROGRESS", "BLOCKED", "IN_REVIEW"}
+STATES = {"PROPOSED", "TRIAGED", "READY", "IN_PROGRESS", "BLOCKED", "IN_REVIEW"}
+BACKLOG_STATES = {"PROPOSED", "TRIAGED"}
 MISSING = {"", "none", "pending", "unassigned", "_no response_"}
 
 def parse_issue(text):
@@ -35,7 +36,11 @@ def missing(value):
 def validate(text):
     fields = parse_issue(text)
     errors = []
+    task_state = fields.get("Task-State", "")
     for name in REQUIRED:
+        # Backlog findings can exist before a Worker has been selected.
+        if name == "Agent-ID" and task_state in BACKLOG_STATES:
+            continue
         if missing(fields.get(name, "")):
             errors.append("Missing required field: " + name)
     mode = fields.get("Execution-Mode", "")
@@ -46,7 +51,6 @@ def validate(text):
     state = fields.get("Activation-State", "")
     if state and state not in ACTIVATION:
         errors.append("Invalid Activation-State: " + state)
-    task_state = fields.get("Task-State", "")
     if task_state and task_state not in STATES:
         errors.append("Invalid Task-State: " + task_state)
     revision = fields.get("Instruction-Revision", "")
@@ -59,16 +63,21 @@ def validate(text):
         # An Issue body alone cannot prove owner-launched chat ACK.
         if missing(fields.get("Run-Reference", "")):
             errors.append("External RUNNING needs an ACK evidence Run-Reference")
+    if task_state in BACKLOG_STATES:
+        if mode != "QUEUED" or fields.get("Launcher", "") != "none":
+            errors.append("Backlog PROPOSED/TRIAGED must be QUEUED with Launcher none")
+        if state != "NOT_STARTED":
+            errors.append("Backlog PROPOSED/TRIAGED cannot claim started execution")
     if task_state in {"READY", "IN_PROGRESS", "IN_REVIEW"}:
         branch = fields.get("Branch", "")
         if not re.fullmatch(r"task/\d+-[a-z0-9][a-z0-9-]*", branch):
             errors.append("Active task needs task/<issue-number>-<slug> Branch")
         if not re.fullmatch(r"[0-9a-fA-F]{40}", fields.get("Base-SHA", "")):
             errors.append("Active task needs a full 40-character Base-SHA")
-    if task_state == "IN_REVIEW" and missing(fields.get("Reviewer", "")):
-        errors.append("IN_REVIEW needs a named independent reviewer")
-    if mode == "QUEUED" and task_state in {"IN_PROGRESS", "IN_REVIEW"}:
-        errors.append("QUEUED task cannot be IN_PROGRESS or IN_REVIEW")
+    if task_state in {"READY", "IN_PROGRESS", "IN_REVIEW"} and missing(fields.get("Reviewer", "")):
+        errors.append("Active task needs a named independent reviewer")
+    if mode == "QUEUED" and task_state in {"READY", "IN_PROGRESS", "IN_REVIEW"}:
+        errors.append("QUEUED backlog task cannot be READY, IN_PROGRESS or IN_REVIEW")
     return errors
 
 def main(argv=None):

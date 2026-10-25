@@ -1,5 +1,5 @@
 name: "AI Task"
-description: "Versioned, scoped task contract for AI or human operators"
+description: "Audit backlog (PROPOSED/TRIAGED) and dispatch-ready AI/human task contracts"
 title: "[TASK] "
 labels: []
 body:
@@ -7,7 +7,7 @@ body:
     id: assignee_role
     attributes:
       label: Agent-ID
-      description: Logical responsible agent; does not prove a distinct GitHub actor.
+      description: Logical responsible agent, or UNASSIGNED for initial PROPOSED/TRIAGED backlog; not a GitHub actor identity.
       placeholder: "Unassigned"
     validations:
       required: true
@@ -61,21 +61,41 @@ body:
     id: task_state
     attributes:
       label: Task-State
-      options: [READY, IN_PROGRESS, BLOCKED, IN_REVIEW]
+      options: [PROPOSED, TRIAGED, READY, IN_PROGRESS, BLOCKED, IN_REVIEW]
     validations:
       required: true
   - type: input
     id: task_branch
     attributes:
       label: Branch
-      description: Fill after Issue creation, before dispatch; task/<issue-number>-<slug>.
+      description: Use "pending" for PROPOSED/TRIAGED; assign task/<issue-number>-<slug> before READY.
       placeholder: "task/123-example or pending"
   - type: input
     id: base_sha
     attributes:
       label: Base-SHA
-      description: Actual approved base commit, before work starts.
+      description: Use "pending" for PROPOSED/TRIAGED; real 40-char task base commit before READY.
       placeholder: "40-character commit SHA or pending"
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Audit priority / backlog ordering; severity does not automatically authorize work.
+      options: [P0, P1, P2, P3]
+    validations:
+      required: true
+  - type: input
+    id: audit_source_sha
+    attributes:
+      label: Audit-Source-SHA
+      description: Audited repository commit SHA; for a non-audit task use "none".
+      placeholder: "40-character SHA or none"
+  - type: textarea
+    id: audit_evidence
+    attributes:
+      label: Audit-Evidence
+      description: Actual file/line, PR/check link or bounded investigation question; do not invent evidence.
+      placeholder: "Observed evidence / hypothesis to investigate / none"
   - type: textarea
     id: allowed_paths
     attributes:
@@ -113,7 +133,7 @@ body:
     id: reviewer
     attributes:
       label: Reviewer
-      description: Different reviewing agent/operator; pending until confirmed.
+      description: Different reviewing agent/operator; pending for PROPOSED/TRIAGED until READY.
       placeholder: "Agent-ID / pending"
   - type: dropdown
     id: risk

@@ -2,8 +2,10 @@
 
 ## Separate states
 
-- `DRAFT` — not ready for implementation
-- `READY` — dependencies, scope, acceptance known
+- `DRAFT` — a product specification/approval draft, not a dispatchable Issue state
+- `PROPOSED` — backlog investigation/hypothesis; evidence or owner decision still needed, not a confirmed bug
+- `TRIAGED` — evidence-backed, deduplicated and prioritized Issue backlog, unassigned and not dispatchable
+- `READY` — owner-approved direction/scope, dependencies, acceptance, branch, base SHA, Worker/reviewer and available execution mode confirmed
 - `IN_PROGRESS` — work underway
 - `BLOCKED` — missing input, failing dependency or access
 - `IN_REVIEW` — PR submitted
@@ -11,7 +13,9 @@
 - `MERGED` — merged into target branch
 - `RELEASED` — deployed/available after human approval
 
-Issue state and labels should follow this semantic convention; GitHub's native open/closed state is not by itself proof of verification.
+Only `PROPOSED`, `TRIAGED`, `READY`, `IN_PROGRESS`, `BLOCKED` and `IN_REVIEW` are pre-merge `Task-State` form values. `VERIFIED`, `MERGED` and `RELEASED` are distinct outcome/evidence records, not automatic consequences of closing a GitHub Issue. `DRAFT` is for unapproved specs. GitHub's native open/closed state is not proof of verification. `TRIAGED` backlog records do not require an Agent-ID, task branch or reviewer assignment until promotion to READY.
+
+A complete initial audit creates backlog Issues **before** selecting a ready batch; it does not authorize implementation, test runs, merge or release. See `docs/REPOSITORY-AUDIT.md`.
 
 ## Minimum PR gates
 

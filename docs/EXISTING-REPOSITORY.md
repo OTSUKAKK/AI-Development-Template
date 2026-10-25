@@ -2,6 +2,15 @@
 
 Use this guide when adding the engineering workflow to a repository that already has application code. **Do not replace the application with the starter template.** Adopt only the missing governance files, and review all collisions first.
 
+## First adoption: audit before non-destructive integration
+
+1. With read access, inventory the target repo's source, Git history, existing policies, specs, dependencies, CI, open and closed Issues, PRs and outstanding decisions. Record the actual branch head SHA/date and any inaccessible areas; see `docs/REPOSITORY-AUDIT.md`.
+2. Distinguish **import/integration problems** from existing product technical debt. Deduplicate findings against existing work; create a complete evidence-backed improvement backlog in the **target** repo only when actually authorized, with `TRIAGED` or investigative `PROPOSED` status. The template source repository is not the target task tracker.
+3. Preserve established `AGENTS.md`, requirements, source code, licenses, deploy workflows and Git history. Prepare a file-by-file incorporation plan; install governance changes via an approved scoped Issue/task branch/PR, never via direct `main` overwrite.
+4. The first audit may be **read-only** before integration. Once adopted, re-evaluate remaining findings against actual target code and update the initial baseline; do not claim inaccessible files were audited. Do not start all backlog tasks or infer product-direction approval merely from an import request.
+
+For a project-local baseline, use `templates/AUDIT-BASELINE.md`; if the target repo already has `ai-workflow/BASELINE.md`, adapt rather than overwrite.
+
 ## Supported modes
 
 | Mode | Source | Recommended workflow |

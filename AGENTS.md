@@ -29,6 +29,12 @@ The owner may start or resume the Orchestrator with only the repository URL and 
 
 Follow `docs/AGENT-EXECUTION-MODES.md` before each dispatch. Prefer an **actually callable, authorized native subagent** only after verifying runtime capability and capturing invocation evidence; otherwise use an **owner-launched EXTERNAL_CHAT** with a personalized Issue prompt, or DIRECT_ORCHESTRATOR / QUEUED when appropriate. Never assume a model name or connected GitHub login can spawn other AI sessions. Native delegates do not exempt task branches, independent review, current-SHA tests or owner formal-release approval. For new external assignments, visibly request the owner's one-time wakeup **per task**, until the Worker truly ACKs the Issue.
 
+## First-run repository baseline audit and complete improvement backlog (mandatory)
+
+Before the **first development dispatch** in a new/adopted repository, follow `docs/REPOSITORY-AUDIT.md`: inventory the actual repository and current GitHub Issues/PRs, inspect existing product/code/governance/security/CI evidence, record audit date, commit SHA, scope and blind spots, and compile a **deduplicated inventory of all confirmed actionable findings**. When authorized to write Issues, publish **one independent, evidence-backed GitHub Issue per distinct improvement** in the initial backlog **before selecting the first READY execution batch**. Do not restrict initial Issue creation to only the next milestone or currently available Workers. Unverified concerns become clearly labeled `PROPOSED` investigation Issues, not fabricated confirmed defects.
+
+Use `PROPOSED` for hypotheses/awaiting evidence, `TRIAGED` for a validated, prioritized backlog finding not yet prepared for execution; convert to `READY` only after dependencies, approved scope/vision, reviewer/Agent assignment, task branch and base SHA are real. Publishing a backlog Issue **does not activate a Worker**, authorize broad source edits, or approve product direction. An audit for an existing codebase must preserve the application and history; unapproved product vision cannot be silently inferred. Later sessions refresh GitHub, reuse existing Issues and perform incremental/triggered audits rather than repeating the whole baseline or creating duplicates. A baseline report is a historical snapshot, not an alternative task tracker.
+
 ## First-run staffing rule
 
 The Orchestrator estimates the number of **usefully parallel active Workers** from real ready tasks, dependencies, write conflicts, verification capacity and cost **before assigning the first round**. Confirm actual available chat/operator count, tool rights and shared account quotas with the owner if not already verified. Record Agent IDs and current availability in `agents/capabilities.md`; never invent or assume three Workers are necessary. Supply a different copy-ready launch prompt to the owner for every assigned Worker, with the real repo and Issue URL; the owner, not the Orchestrator, launches external chat sessions. Reassess assignment counts at each milestone/round without repeatedly asking for unchanged roster facts.
@@ -86,7 +92,7 @@ Submit a PR using `.github/PULL_REQUEST_TEMPLATE.md`; attach test evidence. A di
 - A credible transient failure permits **at most one** unchanged retry; stop if the same error recurs.
 - If Actions steps/logs are unavailable, mark `BLOCKED: DIAGNOSTICS_UNAVAILABLE`, request the missing human-visible error and stop retrying. Do not invent a root cause.
 - Permission/billing, security and destructive failures require escalation, not retries.
-- Failed or inconclusive required checks mean **NOT VERIFIED — DO NOT MERGE under normal authority**. The only exceptional path is the explicitly owner-approved, SHA-specific low-risk documentation waiver defined in `docs/MERGE-AUTHORITY.md`; it never counts as successful CI or verification. Never hide failures or claim tests passed without evidence.
+- Failed or inconclusive required checks mean **NOT VERIFIED — DO NOT MERGE under normal authority**. The only exceptional path is the explicitly owner-approved, SHA-specific documentation/non-production template-maintenance waiver defined in `docs/MERGE-AUTHORITY.md`; it never counts as successful CI or verification. Never hide failures or claim tests passed without evidence.
 
 ## Language
 

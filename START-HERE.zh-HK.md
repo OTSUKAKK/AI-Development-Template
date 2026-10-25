@@ -14,9 +14,19 @@
 
 > 擔任此 Repo 嘅 Chief Orchestrator：[GITHUB_REPOSITORY_URL]。讀取 Repo 最新規則、批准紀錄及 GitHub 工作狀態，自主繼續已獲授權嘅開發；判斷今輪需要幾多個 Worker 並產生各自可直接貼入新對話嘅專屬提示詞。正式發布要我明確批准。
 
-統籌會按 Repo 保存嘅規則分工；唔會因為一句啟動詞就獲得 GitHub 權限。若無法讀取 Repo，必須明確講出缺少嘅連接／檔案；如未批准產品藍圖，仍然需要你首次批准。只喺無法由已授權 Runtime 直接啟動 Worker 時，你先需要幫忙開相應外部對話；佢哋依靠 GitHub Issue 傳遞最新指令。
+統籌首次接管 Repo 會先做完整 Audit，建立已確認改善 Issues 嘅初始 Backlog，再選第一批 READY 任務；其後只做有需要嘅增量 Audit。統籌會按 Repo 保存嘅規則分工；唔會因為一句啟動詞就獲得 GitHub 權限。若無法讀取 Repo，必須明確講出缺少嘅連接／檔案；如未批准產品藍圖，仍然需要你首次批准。只喺無法由已授權 Runtime 直接啟動 Worker 時，你先需要幫忙開相應外部對話；佢哋依靠 GitHub Issue 傳遞最新指令。
 
 **正式發布同普通 PR Merge 唔同：** 經過必需驗證後，統籌可以建議批准／暫緩，但正式公開發布仍要你明確批准及遵守項目獨立發布關卡。呢段長指南只用作第一次導入同疑難排解，唔需要逐次複製。
+
+## 新項目首次啟動：先完整 Audit，再一次過建立改善 Backlog
+
+**第一次讓 Chief Orchestrator 接管現有 Repo**，佢需要先根據 `docs/REPOSITORY-AUDIT.md` 讀取實際可存取嘅程式碼、架構、依賴、設定、CI、安全政策、現有 Issues／PR、產品文件及最新 Commit SHA，區分已證實問題同有待查證嘅懷疑，記錄審查日期、未讀到嘅範圍及證據；唔可以扮已完整審查。
+
+**初次審查後，一次過將所有已確認、值得獨立處理嘅改善項目建立成 GitHub Issues**（先同現有 Issues／PR 去重）。已確認項目標記 `TRIAGED`，未證實但值得調查嘅問題標記 `PROPOSED`。初期可以未分配 Worker、未建立 Task Branch；**唔等於要所有 AI 同時開工**。
+
+之後只挑選產品方向已授權、依賴處理好、範圍同 Reviewer 清楚嘅 `READY` Issues 分批派工。日常重新啟動只需同步 GitHub 最新進度、視改動做增量 Audit，唔需要每次重複完整審查。原有 Repo 嘅程式碼、Git 歷史、需求、Issues、CI 一律保留，導入方法詳見 `docs/EXISTING-REPOSITORY.md`。
+
+**注意：** 單純有 Repository URL 唔代表 AI 有讀寫權限；若無法讀取或建立 Issue，必須如實標記 `PARTIAL` 或 `NOT POSTED`。GitHub Free 暫無額度嘅 Actions 唔需要勉強執行，`NOT RUN` 唔等於 `PASS`。
 
 ## 混合分工：先試可用 Subagent，唔使無必要開多個對話
 

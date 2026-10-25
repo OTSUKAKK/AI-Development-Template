@@ -47,11 +47,46 @@ class IssueValidatorTests(unittest.TestCase):
         content = BODY.replace("DIRECT_ORCHESTRATOR", "QUEUED").replace("Launcher: orchestrator", "Launcher: none").replace("Task-State: READY", "Task-State: IN_REVIEW")
         self.assertTrue(any("QUEUED" in x for x in validate(content)))
 
+    def test_triaged_backlog_allows_unassigned_and_pending(self):
+        content = (BODY.replace("worker-a", "UNASSIGNED")
+                       .replace("DIRECT_ORCHESTRATOR", "QUEUED")
+                       .replace("Launcher: orchestrator", "Launcher: none")
+                       .replace("Task-State: READY", "Task-State: TRIAGED")
+                       .replace("Branch: task/9-issue-contract", "Branch: pending")
+                       .replace("Base-SHA: " + BASE, "Base-SHA: pending")
+                       .replace("Reviewer: reviewer-b", "Reviewer: pending"))
+        self.assertEqual(validate(content), [])
+
+    def test_proposed_investigation_is_not_a_ready_task(self):
+        content = (BODY.replace("worker-a", "UNASSIGNED")
+                       .replace("DIRECT_ORCHESTRATOR", "QUEUED")
+                       .replace("Launcher: orchestrator", "Launcher: none")
+                       .replace("Task-State: READY", "Task-State: PROPOSED")
+                       .replace("Branch: task/9-issue-contract", "Branch: pending")
+                       .replace("Base-SHA: " + BASE, "Base-SHA: pending"))
+        self.assertEqual(validate(content), [])
+
+    def test_unassigned_or_queued_ready_task_rejected(self):
+        content = (BODY.replace("worker-a", "UNASSIGNED")
+                       .replace("DIRECT_ORCHESTRATOR", "QUEUED")
+                       .replace("Launcher: orchestrator", "Launcher: none"))
+        errors = validate(content)
+        self.assertTrue(any("Agent-ID" in x for x in errors))
+        self.assertTrue(any("QUEUED" in x for x in errors))
+
+    def test_backlog_cannot_claim_running(self):
+        content = (BODY.replace("DIRECT_ORCHESTRATOR", "QUEUED")
+                       .replace("Launcher: orchestrator", "Launcher: none")
+                       .replace("Task-State: READY", "Task-State: TRIAGED")
+                       .replace("NOT_STARTED", "RUNNING"))
+        self.assertTrue(any("cannot claim started" in x for x in validate(content)))
+
     def test_issue_form_has_canonical_fields(self):
         form = (ROOT / ".github/ISSUE_TEMPLATE/ai-task.yml").read_text(encoding="utf-8")
         for token in ["id: assignee_role", "id: task_branch", "id: base_sha", "id: instruction_revision",
                       "label: Execution-Mode", "label: Activation-State", "label: Run-Reference",
-                      "label: Vision-Revision", "label: Reviewer"]:
+                      "label: Vision-Revision", "label: Reviewer", "label: Audit-Source-SHA",
+                      "label: Priority", "PROPOSED", "TRIAGED"]:
             self.assertIn(token, form)
 
 if __name__ == "__main__":
