@@ -34,7 +34,7 @@ GitHub Issue 一樣係正式工作指令；兩種模式都要按 Issue、Branch�
 
 1. **永遠唔直接改 `main`：** AI 每次修改 Repository，都應先有 Issue、獨立 `task/<issue-number>-<slug>` Branch、PR，再經已授權嘅合併決定。呢個係人工操作守則，唔係 GitHub 技術上阻止 Direct Push。
 2. **無測試就如實記錄：** GitHub Actions／Python／Build 冇執行就填 `NOT RUN`；讀唔到結果就填 `UNKNOWN`；只有實際證據先填 `PASS`。即使係 Template，冇執行嘅 Python 輔助工具都唔可以當成已驗證。
-3. **重要改動由你批准：** 安全、權限、核心架構、正式應用程式、高風險資料、Merge 政策同正式發布等，都要明確獲你批准。一般低風險 PR 只可按你已記錄嘅授權及驗證條件合併；若要喺 CI／Review 缺席時例外合併 Template 文件或非生產用工具，須逐 PR／逐 Head SHA 獲你批准，並清楚記錄未驗證之處。
+3. **重要改動由你批准：** 安全、權限、核心架構、正式應用程式嘅高風險改動、高風險資料、Merge 政策同正式發布等，都要明確獲你批准。一般低風險 PR 只可按你已記錄嘅授權及驗證條件合併；若要喺 CI／Review 缺席時例外合併 Template 文件或非生產用工具，須逐 PR／逐 Head SHA 獲你批准，並清楚記錄未驗證之處。
 
 **使用 Template 開發真正 App 時**，仍需按項目所需執行相應測試及安全驗證；唔應該因為最初係 Template 或者 GitHub Actions 額度用完，就自動豁免產品測試。完整權限及例外規則以 `docs/MERGE-AUTHORITY.md` 為準。
 
