@@ -28,6 +28,16 @@
 
 GitHub Issue 一樣係正式工作指令；兩種模式都要按 Issue、Branch、PR、獨立 Review 同真實測試處理，正式發布仍需要你批准。詳見 `docs/AGENT-EXECUTION-MODES.md`。普通對話唔會因為呢份文件而獲得自動控制其他帳戶嘅能力。
 
+## GitHub Free／配額不足時嘅三項安全守則
+
+呢個 Repo 嘅 GitHub Actions 額度同 `main` Branch Protection 暫時唔處理。**兩者都唔會令 Template 無法使用，但唔代表 GitHub 自動保護咗 `main` 或自動驗證咗 Code。**
+
+1. **永遠唔直接改 `main`：** AI 每次修改 Repository，都應先有 Issue、獨立 `task/<issue-number>-<slug>` Branch、PR，再經已授權嘅合併決定。呢個係人工操作守則，唔係 GitHub 技術上阻止 Direct Push。
+2. **無測試就如實記錄：** GitHub Actions／Python／Build 冇執行就填 `NOT RUN`；讀唔到結果就填 `UNKNOWN`；只有實際證據先填 `PASS`。即使係 Template，冇執行嘅 Python 輔助工具都唔可以當成已驗證。
+3. **重要改動由你批准：** 安全、權限、核心架構、正式應用程式嘅高風險改動、高風險資料、Merge 政策同正式發布等，都要明確獲你批准。一般低風險 PR 只可按你已記錄嘅授權及驗證條件合併；若要喺 CI／Review 缺席時例外合併 Template 文件或非生產用工具，須逐 PR／逐 Head SHA 獲你批准，並清楚記錄未驗證之處。
+
+**使用 Template 開發真正 App 時**，仍需按項目所需執行相應測試及安全驗證；唔應該因為最初係 Template 或者 GitHub Actions 額度用完，就自動豁免產品測試。完整權限及例外規則以 `docs/MERGE-AUTHORITY.md` 為準。
+
 ## 每一個新軟件項目
 
 1. 喺 `specs/project.md` 填寫目標、使用者、功能、非功能要求及成功標準。
@@ -35,7 +45,7 @@ GitHub Issue 一樣係正式工作指令；兩種模式都要按 Issue、Branch�
 3. 由總策劃建立／改善 `specs/architecture.md` 同埋各個 GitHub Issues；未定好接口前唔好同時叫多個 AI 隨意寫 Code。
 4. 按需要邀請協作者加入 Repo。每位 Agent／操作者啟動時讀取 `AGENTS.md`、`agents/worker.md`、指定 Issue 及相關檔案。
 5. **一個任務、一條 Branch、一個負責 Agent、一個 PR、獨立審核**。例如 Issue #12 用 `task/12-login-ui`，記錄起始 SHA、負責人同可修改檔案。無論同一個定不同 GitHub 帳戶，都要用獨立 Branch，唔可以直接改 `main`。
-6. 總策劃先檢查唔同任務有冇撞檔案，有就分拆或按先後處理。Actions 有額度及可用性時執行檢查，再由獨立 Reviewer 審核；一般低風險 PR 只有喺 Repo 已記錄你嘅持續授權、且實際必需測試通過時，先可以由獲授權整合者合併，否則要你逐個 PR 批准；高風險 PR 仍然要你明確批准。Actions 因配額不可用唔等於測試通過，特殊低風險純文件例外要你逐 PR、逐 SHA 明確批准，同時記錄未驗證狀態。詳見 `docs/MERGE-AUTHORITY.md`。Actions 出錯唔好不停重試：可信短暫故障最多重試一次，Log 讀唔到就停低並索取錯誤資訊。
+6. 總策劃先檢查唔同任務有冇撞檔案，有就分拆或按先後處理。Actions 有額度及可用性時執行檢查，再由獨立 Reviewer 審核；一般低風險 PR 只有喺 Repo 已記錄你嘅持續授權、且實際必需測試通過時，先可以由獲授權整合者合併，否則要你逐個 PR 批准；高風險 PR 仍然要你明確批准。Actions 因配額不可用唔等於測試通過，Template 文件／非生產用工具嘅窄範圍例外要你逐 PR、逐 SHA 明確批准，同時記錄未驗證狀態。詳見 `docs/MERGE-AUTHORITY.md`。Actions 出錯唔好不停重試：可信短暫故障最多重試一次，Log 讀唔到就停低並索取錯誤資訊。
 7. 更新 `memory/STATE.md` 作為簡短項目快照；正式任務狀態仍以 GitHub Issues 為準。
 
 ## 每次新開 AI 對話
@@ -53,7 +63,7 @@ GitHub Issue 一樣係正式工作指令；兩種模式都要按 Issue、Branch�
 
 - 總策劃負責架構、任務、難題升級同整合；必要時亦可以實作核心程式。
 - 執行 Agents 按實際能力、可用工具、依賴同額度接受任務，唔需要固定前端／後端身份。
-- 無論邊個 AI 寫嘅 Code，都要經獨立審查同實際 CI，唔可以自己豁免。
+- 正式產品 Code 應經適用嘅獨立審查同實際驗證；GitHub Actions 暫時不可用要記錄 `NOT RUN`／`UNKNOWN`，而唔係聲稱 `PASS`。Template 維護有嚴格限縮嘅 Owner 例外，唔可以由 AI 自己豁免。
 
 ## 重要限制
 

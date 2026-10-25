@@ -63,7 +63,17 @@ Before editing, identify: Issue number, goal, in-scope paths, forbidden paths, d
 
 Read `docs/MERGE-AUTHORITY.md` before proposing or performing any PR merge. No AI/Worker has default owner-delegated merge authority solely because it has GitHub write access. Ordinary merges require real current-SHA checks, independent review and explicit standing owner delegation or owner per-PR approval; high-risk merges require owner approval for that change. Formal releases always require separate explicit owner approval.
 
-Owner decision (2026-10-25): GitHub Free Actions quota and main branch protection enforcement issues (#1, #2) are deferred; do not claim either is fixed or consume quota for retries. For local verification record actual commands and outcomes; absent Actions checks remain NOT VERIFIED. Only an explicit per-PR, per-SHA owner exception for low-risk documentation changes can authorize an exceptional unverified merge with risks recorded; **this is not CI success, general automation or authority to waive deterministic failing tests**. Shared human-operated Agent-ID identity (#4) remains unchanged by owner choice.
+Owner decision (2026-10-25): GitHub Free Actions quota and main branch protection enforcement issues (#1, #2) are deferred; do not claim either is fixed or consume quota for retries. For local verification record actual commands and outcomes; absent Actions checks remain NOT VERIFIED. Only an explicit per-PR, per-SHA owner exception for documentation or non-production template-maintenance changes can authorize an exceptional unverified merge with risks recorded; governance/security policy changes also require high-risk owner approval. **This is not CI success, general automation or authority to waive deterministic failing tests or unverified production code**. Shared human-operated Agent-ID identity (#4) remains unchanged by owner choice.
+
+## Minimum manual safeguards for a quota-limited repository
+
+When Actions cannot run or `main` lacks GitHub-enforced protection, enforce the **three operational safeguards** in `docs/MERGE-AUTHORITY.md`:
+
+1. Never edit or push directly to `main`; use an Issue, unique scoped task branch, PR and authorized merge.
+2. Report checks exactly as PASS / FAIL / NOT RUN / UNKNOWN / N/A; **NOT RUN or UNKNOWN is not PASS**, including tests skipped because this repository is a template. Avoid consuming unavailable Actions quota.
+3. Seek explicit owner approval for important/high-risk changes and releases, and for any narrowly scoped template/docs exception when tests, CI or independent review were not performed. Record PR number, head SHA, omitted checks/review and accepted risk. No default authority to merge an unverified PR.
+
+These controls reduce accidental changes but cannot technically stop a credentialed GitHub user from writing to an unprotected branch. **Project application code must still meet its project-specific verification gates.**
 
 ## Review, merge and release
 

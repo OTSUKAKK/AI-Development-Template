@@ -25,7 +25,11 @@ Assign **one accountable agent/operator per Issue** based on capability, permiss
 
 ## Phase 3 — Implement
 
-On the designated task branch, confirm base SHA and allowed/forbidden paths, define tests, implement the smallest scoped change and run available checks. Never edit `main` or another task's branch. For scope expansions, obtain Orchestrator approval and update the Issue first. Chat-only agents supply reviewable patches and label tests NOT RUN. Record actual evidence and changed files.
+On the designated task branch, confirm base SHA and allowed/forbidden paths, define tests, implement the smallest scoped change and run available checks. Never edit `main` or another task's branch. For scope expansions, obtain Orchestrator approval and update the Issue first. Chat-only agents supply reviewable patches and label tests NOT RUN. When Actions are unavailable, record the exact verification status (PASS / FAIL / NOT RUN / UNKNOWN / N/A) without claiming CI passed. Record actual evidence and changed files.
+
+## Manual safeguards for repos without active Actions/branch protection
+
+Follow `docs/MERGE-AUTHORITY.md` before each merge. Use Issue → fresh task branch → PR for **every AI repository change**, never push directly to unprotected `main`. Mark unexecuted Actions/tests `NOT RUN` and unavailable checks `UNKNOWN`, not PASS. Require the owner's explicit approval for important/high-risk changes, and separately for a narrow template/doc exception where checks or independent review are missing. Do not use an exception intended for template maintenance to waive real application-code verification.
 
 ## Merge permissions and approval
 
@@ -33,7 +37,7 @@ On the designated task branch, confirm base SHA and allowed/forbidden paths, def
 
 ## Phase 4 — Review and integrate
 
-Open **one PR per Issue** with responsible agent, branch/base SHA, changed-path list, tests and intended independent reviewer. The reviewer checks acceptance, security, interface compatibility and overlaps with still-open PRs; mergeability alone does not prove logical compatibility. Rebase/update and retest affected changes after other tasks merge. A failed or inconclusive required check blocks VERIFIED status and normal merge. See the narrow, owner-approved low-risk documentation-only exception in `docs/MERGE-AUTHORITY.md`; an exceptional merge must retain NOT VERIFIED status for the waived gate and can never be described as CI PASS. Follow `docs/MERGE-AUTHORITY.md`: ordinary low-risk merge only with recorded standing delegation (otherwise owner per-PR approval); high-risk merge always requires owner approval. Never treat a waived or unavailable CI gate as PASS.
+Open **one PR per Issue** with responsible agent, branch/base SHA, changed-path list, tests and intended independent reviewer. The reviewer checks acceptance, security, interface compatibility and overlaps with still-open PRs; mergeability alone does not prove logical compatibility. Rebase/update and retest affected changes after other tasks merge. A failed or inconclusive required check blocks VERIFIED status and normal merge. See the narrow, explicitly owner-approved documentation/non-production-template exception in `docs/MERGE-AUTHORITY.md`; an exceptional merge must retain NOT VERIFIED status for the waived gate and can never be described as CI PASS. Follow `docs/MERGE-AUTHORITY.md`: ordinary low-risk merge only with recorded standing delegation (otherwise owner per-PR approval); high-risk merge always requires owner approval. Never treat a waived or unavailable CI gate as PASS.
 
 ## Phase 5 — Record and resume
 
@@ -41,7 +45,7 @@ Issue and PR remain the source of truth. MASTER captures significant ADRs, conci
 
 ## Bounded recovery
 
-Classify the failure and capture command, job URL, error, attempt and commit SHA. A documented transient network/service fault may be rerun **once unchanged**; on a repeated failure, stop. A deterministic code, test or integration failure needs a justified fix or new diagnostic evidence before another run. When GitHub Actions job steps/logs cannot be retrieved, report `BLOCKED: DIAGNOSTICS_UNAVAILABLE`, request the specific missing UI message, and do not retry blindly. Permission/billing, security and destructive-operation failures require owner escalation. Required checks failing or unknown: **NOT VERIFIED — DO NOT MERGE**.
+Classify the failure and capture command, job URL, error, attempt and commit SHA. A documented transient network/service fault may be rerun **once unchanged**; on a repeated failure, stop. A deterministic code, test or integration failure needs a justified fix or new diagnostic evidence before another run. When GitHub Actions job steps/logs cannot be retrieved, report `BLOCKED: DIAGNOSTICS_UNAVAILABLE`, request the specific missing UI message, and do not retry blindly. Permission/billing, security and destructive-operation failures require owner escalation. Required checks failing or unknown: **NOT VERIFIED — DO NOT MERGE under normal authority**. Any documented owner-approved exception must meet the narrow scope and evidence requirements of `docs/MERGE-AUTHORITY.md`.
 
 ## Asynchronous coordinator/worker updates
 
