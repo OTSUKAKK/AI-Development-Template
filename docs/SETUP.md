@@ -9,6 +9,12 @@
 7. Add **real application** lint/build/test/security commands once choosing the stack. Do not confuse template CI with application CI.
 8. Verify secrets are not committed; set environment access and approvals explicitly before any release.
 
+## First-run audit and improvement backlog
+
+The first authorized Orchestrator run must follow `docs/REPOSITORY-AUDIT.md`: inspect the actual codebase and live Issues/PRs, record source SHA and observable evidence/gaps, deduplicate findings, **create the complete initial set of verified actionable improvement Issues** (or mark them NOT POSTED without write access), then assign **only a small, safe READY batch**. For an existing repository, follow `docs/EXISTING-REPOSITORY.md` and preserve all original work. The baseline report is optional governance evidence, **not a second Issue status tracker**. New sessions run incremental audit only when warranted.
+
+Do not automatically run GitHub Actions when quota is unavailable; record NOT RUN/UNKNOWN. App-specific tests remain project-specific gates. No audit grants itself permission to merge/release or override approved product vision.
+
 ## Everyday restart (no long prompt)
 
 Use the one-line URL-based owner prompt in `agents/launch-prompts.md`. The Orchestrator reads current `AGENTS.md`, approved product direction, existing Issues/PRs and current instructions, chooses a useful active Worker count and returns per-Worker copy-paste launch prompts for real assigned Issues. A repository link alone does not enable GitHub access. The owner must explicitly approve a **formal release**; normal development remains governed by scope and independent review.

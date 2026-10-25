@@ -4,6 +4,12 @@
 
 Owner describes the desired finished product once. MASTER drafts `specs/vision.md` and seeks explicit approval, then defines `specs/acceptance.md`, `specs/project.md`, architecture and outcome-based `ROADMAP.md` before broad parallel development.
 
+## Phase 0.5 — Initial repository audit and complete improvement backlog (required)
+
+Before first feature dispatch, use `docs/REPOSITORY-AUDIT.md` to inspect the **actual target repo** and live GitHub state. For existing codebases, first protect source/history and assess existing rules without overwriting them. For new empty/template repos, examine setup and governance plus whatever application exists; do not fabricate findings. Write an evidence-scoped baseline tied to the audited commit SHA and time. Deduplicate against pre-existing open/closed Issues and PRs. Create one Issue for every **distinct confirmed actionable improvement** in the initial pass (or report NOT POSTED if write authorization is missing), with impact, source evidence, dependencies and acceptance; hypotheses are `PROPOSED` investigation work. Do **not** mistake complete initial backlog registration for permission to start every task. Retain a historical audit snapshot but keep Issues as the authoritative active backlog.
+
+On later starts, inspect the previous audit and current repo state and perform a **delta/trigger-based audit** where changes justify it rather than a full repeat. If owner product direction is unapproved, auditing and non-destructive governance planning may proceed, but broad feature work and unapproved scope changes must wait for owner approval.
+
 ## Phase 1 — Contract and tasks
 
 MASTER records stable interfaces, splits work into small GitHub Issues using **AI Task**, adds blockers/dependencies and defines independent acceptance evidence. Task Issues are canonical; `memory/STATE.md` is a snapshot only.
