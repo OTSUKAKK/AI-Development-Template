@@ -59,6 +59,12 @@ Before editing, identify: Issue number, goal, in-scope paths, forbidden paths, d
 - Branch isolation prevents immediate changes to `main` but does not prevent Git merge conflicts, semantic conflicts or collisions in a shared local directory. Use isolated worktrees/clones for parallel local work.
 - Open one PR per Issue; review actual diffs and tests with an independent reviewer. Require authorized approval before merging. These are team rules even when a GitHub plan cannot enforce branch protection.
 
+## Canonical merge authority and current quota limits
+
+Read `docs/MERGE-AUTHORITY.md` before proposing or performing any PR merge. No AI/Worker has default owner-delegated merge authority solely because it has GitHub write access. Ordinary merges require real current-SHA checks, independent review and explicit standing owner delegation or owner per-PR approval; high-risk merges require owner approval for that change. Formal releases always require separate explicit owner approval.
+
+Owner decision (2026-10-25): GitHub Free Actions quota and main branch protection enforcement issues (#1, #2) are deferred; do not claim either is fixed or consume quota for retries. For local verification record actual commands and outcomes; absent Actions checks remain NOT VERIFIED. Only an explicit per-PR, per-SHA owner exception for low-risk documentation changes can authorize an exceptional unverified merge with risks recorded; **this is not CI success, general automation or authority to waive deterministic failing tests**. Shared human-operated Agent-ID identity (#4) remains unchanged by owner choice.
+
 ## Review, merge and release
 
 Submit a PR using `.github/PULL_REQUEST_TEMPLATE.md`; attach test evidence. A different reviewer must review substantive changes. CI and review are independent of the implementer's self-evaluation. No automatic production deployment, secret access or destructive data changes without explicit authorized human approval.
@@ -70,7 +76,7 @@ Submit a PR using `.github/PULL_REQUEST_TEMPLATE.md`; attach test evidence. A di
 - A credible transient failure permits **at most one** unchanged retry; stop if the same error recurs.
 - If Actions steps/logs are unavailable, mark `BLOCKED: DIAGNOSTICS_UNAVAILABLE`, request the missing human-visible error and stop retrying. Do not invent a root cause.
 - Permission/billing, security and destructive failures require escalation, not retries.
-- Failed or inconclusive required checks mean **NOT VERIFIED — DO NOT MERGE**. Never hide failures or claim tests passed without evidence.
+- Failed or inconclusive required checks mean **NOT VERIFIED — DO NOT MERGE under normal authority**. The only exceptional path is the explicitly owner-approved, SHA-specific low-risk documentation waiver defined in `docs/MERGE-AUTHORITY.md`; it never counts as successful CI or verification. Never hide failures or claim tests passed without evidence.
 
 ## Language
 
