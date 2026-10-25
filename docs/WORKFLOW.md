@@ -33,7 +33,7 @@ On the designated task branch, confirm base SHA and allowed/forbidden paths, def
 
 ## Phase 4 — Review and integrate
 
-Open **one PR per Issue** with responsible agent, branch/base SHA, changed-path list, tests and intended independent reviewer. The reviewer checks acceptance, security, interface compatibility and overlaps with still-open PRs; mergeability alone does not prove logical compatibility. Rebase/update and retest affected changes after other tasks merge. A failed or inconclusive required check blocks VERIFIED status and normal merge. See the narrow, owner-approved low-risk documentation-only exception in `docs/MERGE-AUTHORITY.md`; an exceptional merge must retain NOT VERIFIED status for the waived gate and can never be described as CI PASS. Obtain owner approval under actual repository protection settings.
+Open **one PR per Issue** with responsible agent, branch/base SHA, changed-path list, tests and intended independent reviewer. The reviewer checks acceptance, security, interface compatibility and overlaps with still-open PRs; mergeability alone does not prove logical compatibility. Rebase/update and retest affected changes after other tasks merge. A failed or inconclusive required check blocks VERIFIED status and normal merge. See the narrow, owner-approved low-risk documentation-only exception in `docs/MERGE-AUTHORITY.md`; an exceptional merge must retain NOT VERIFIED status for the waived gate and can never be described as CI PASS. Follow `docs/MERGE-AUTHORITY.md`: ordinary low-risk merge only with recorded standing delegation (otherwise owner per-PR approval); high-risk merge always requires owner approval. Never treat a waived or unavailable CI gate as PASS.
 
 ## Phase 5 — Record and resume
 

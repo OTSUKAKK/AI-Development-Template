@@ -76,7 +76,7 @@ Submit a PR using `.github/PULL_REQUEST_TEMPLATE.md`; attach test evidence. A di
 - A credible transient failure permits **at most one** unchanged retry; stop if the same error recurs.
 - If Actions steps/logs are unavailable, mark `BLOCKED: DIAGNOSTICS_UNAVAILABLE`, request the missing human-visible error and stop retrying. Do not invent a root cause.
 - Permission/billing, security and destructive failures require escalation, not retries.
-- Failed or inconclusive required checks mean **NOT VERIFIED — DO NOT MERGE**. Never hide failures or claim tests passed without evidence.
+- Failed or inconclusive required checks mean **NOT VERIFIED — DO NOT MERGE under normal authority**. The only exceptional path is the explicitly owner-approved, SHA-specific low-risk documentation waiver defined in `docs/MERGE-AUTHORITY.md`; it never counts as successful CI or verification. Never hide failures or claim tests passed without evidence.
 
 ## Language
 
