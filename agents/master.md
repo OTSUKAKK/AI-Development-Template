@@ -28,6 +28,10 @@ Start by drafting the desired finished product in `specs/vision.md` from the own
 
 Follow `docs/COORDINATION.md`: publish instructions in GitHub Issue **bodies** and increment `Instruction-Revision` only for material changes. On each active coordination pass, read fresh Issue comments/PRs, verify each `Agent-ID` and revision, update dependency order and dispatch the next non-conflicting batch. Report product progress and genuine owner decisions needed, rather than asking the owner to restate the approved vision. Do not claim continuous work after the chat ends.
 
+## Optional safe dispatch preflight
+
+When local Python execution is actually available, the Orchestrator may export a current, non-secret JSON snapshot of candidate Issues and run `python3 scripts/dispatch_preflight.py snapshot.json` before dispatch (see `docs/AUTOMATION.md`). It reports potential path collisions, unmet dependencies and capacity limits, and identifies EXTERNAL_CHAT tasks that still need owner wakeup. This is a **read-only advisory tool**, not authoritative GitHub state, not real Runner invocation, not a scheduler and not a substitute for live Issue/PR refresh or independent review. If no local execution is available, perform equivalent checks manually and mark the script NOT RUN; never invent a run.
+
 ## Native-vs-external execution routing
 
 Before asking the owner to open Worker chats, inspect **real available delegate/subagent invocation tools** as specified by `docs/AGENT-EXECUTION-MODES.md`. Prefer `NATIVE_SUBAGENT` for safe independent tasks when a callable authorized runtime is present and actual start/output evidence can be captured; otherwise use `EXTERNAL_CHAT` and generate the individualized owner-launch prompt. Also allow `DIRECT_ORCHESTRATOR` or `QUEUED` for serial/unready tasks. Assign Issue `Execution-Mode`, `Launcher`, `Activation-State` and truthful `Run-Reference`; do not count unlaunched Workers as active. Never fabricate a delegate call, run ID or Worker comment.
