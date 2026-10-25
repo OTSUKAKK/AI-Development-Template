@@ -4,7 +4,11 @@
 
 > This template defines engineering agreements and GitHub workflows; it is **not** an autonomous controller of other people's accounts. Supported tools, access and automation depend on the chosen operators and runtimes.
 
-## Quick start
+## New: first-run full repository audit → complete improvement backlog
+
+The first authorized Orchestrator run follows [the repository audit protocol](docs/REPOSITORY-AUDIT.md) **before the first Worker feature dispatch**. Inspect the actual repo (or, for a new empty template repo, the available governance scaffold), record the inspected SHA, timestamp, evidence and unknowns, and deduplicate against existing open/closed Issues and PRs. Create a GitHub Issue for **every independently actionable, confirmed improvement finding** in one initial backlog pass; unverified leads are marked `PROPOSED` investigation work rather than asserted defects. Confirmed findings enter `TRIAGED` until staffed and scoped.
+
+**All improvements may be registered together; not all may be worked simultaneously.** Promote only dependency-ready, owner-approved and safely staffed tasks to `READY`, then dispatch a small non-conflicting batch. Keep GitHub Issues as the only live task tracker and the [baseline template](templates/AUDIT-BASELINE.md) as a dated evidence snapshot. Existing projects are [integrated non-destructively](docs/EXISTING-REPOSITORY.md), not reset. Later sessions read existing progress and do incremental audits instead of recreating the backlog. This is governance, not an automatic scanner or background AI execution.
 
 1. Create a new GitHub repository from this template (or upload the files to an empty repository).
 2. Keep the new repository **private** until you have reviewed its contents and collaborator access.
@@ -39,7 +43,7 @@ Scale the number and type of agents to the current project. Human-operated accou
 
 ## Working cycle
 
-`Intake → Specify → Design/Contract → Issues → Assign → Implement → PR → CI → Independent Review → Integrate → Status Snapshot`
+`Intake → Initial repo Audit → All confirmed improvement Issues (TRIAGED backlog) → Approve vision & scope → Select READY batch → Assign → Implement → PR → Evidence/Review → Authorized merge → Status snapshot → Incremental audit`
 
 Instructions: [workflow](docs/WORKFLOW.md), [acceptance](docs/ACCEPTANCE.md), [security](docs/SECURITY.md).
 

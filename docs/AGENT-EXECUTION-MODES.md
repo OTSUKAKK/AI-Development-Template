@@ -13,6 +13,10 @@ This template supports **two dispatch mechanisms**, not a promise that any chat 
 
 **Prefer real native delegates where their available tools, trust boundary, reviewer independence, safety and cost make them suitable**. A native subagent can handle code analysis/patches without direct GitHub writes: the Orchestrator must then truthfully integrate the patch on its authorized Issue branch, run actual verification and post a provenance-marked handoff, never impersonate the delegate. Native work still follows one Issue → one fresh branch → one accountable Agent-ID → one PR → independent review. If the runner cannot preserve that contract, choose EXTERNAL_CHAT or DIRECT_ORCHESTRATOR.
 
+## Backlog does not mean activation
+
+Initial audit backlog items have `Task-State: PROPOSED` (unverified) or `TRIAGED` (confirmed, not staffed), and must use `Execution-Mode: QUEUED` with no actual launch or Run-Reference. Before promoting to `READY`, verify owner-approved scope, dependencies, real Agent/reviewer capacity, branch and Base-SHA, and a mode that can really execute. Never run or count `PROPOSED`/`TRIAGED` as active Workers merely because the Orchestrator created all backlog Issues at once. See `docs/REPOSITORY-AUDIT.md`.
+
 ## Optional pre-dispatch safety checker
 
 After collecting current Issues and reviewer/worker capacity, `scripts/dispatch_preflight.py` can inspect a locally exported JSON snapshot for candidate scheduling, dependency and path conflicts; see `docs/AUTOMATION.md`. It never reads GitHub live, wakes AI sessions or changes Issues. Verify its inputs against current Issues/PRs and record whether the command really ran. Absence of a Python runtime is not proof of a check; follow the manual verification steps below instead.
