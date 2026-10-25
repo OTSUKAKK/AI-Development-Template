@@ -13,6 +13,10 @@ This template supports **two dispatch mechanisms**, not a promise that any chat 
 
 **Prefer real native delegates where their available tools, trust boundary, reviewer independence, safety and cost make them suitable**. A native subagent can handle code analysis/patches without direct GitHub writes: the Orchestrator must then truthfully integrate the patch on its authorized Issue branch, run actual verification and post a provenance-marked handoff, never impersonate the delegate. Native work still follows one Issue → one fresh branch → one accountable Agent-ID → one PR → independent review. If the runner cannot preserve that contract, choose EXTERNAL_CHAT or DIRECT_ORCHESTRATOR.
 
+## Optional pre-dispatch safety checker
+
+After collecting current Issues and reviewer/worker capacity, `scripts/dispatch_preflight.py` can inspect a locally exported JSON snapshot for candidate scheduling, dependency and path conflicts; see `docs/AUTOMATION.md`. It never reads GitHub live, wakes AI sessions or changes Issues. Verify its inputs against current Issues/PRs and record whether the command really ran. Absence of a Python runtime is not proof of a check; follow the manual verification steps below instead.
+
 ## Required capability probe before each dispatch round
 
 1. Inspect **actually exposed** tools/runtime configuration for a subagent/delegate invocation operation, permissions, sandbox/checkout isolation, GitHub read/write access, per-invocation limits, ability to capture returned work, and the cost/quota budget. **Do not try an invented function name or claim a background process exists**. If unknown, mark `NATIVE_UNVERIFIED`; don't dispatch natively.
