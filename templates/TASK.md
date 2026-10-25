@@ -40,3 +40,7 @@
 ## Escalation
 
 [Retry budget; high-risk approval and blocker owner]
+
+## Contract completion before dispatch
+
+Use the canonical `.github/ISSUE_TEMPLATE/ai-task.yml` field names. Specify `Execution-Mode`, `Launcher`, `Activation-State`, `Run-Reference`, `Task-State`, `Vision-Revision`, `Reviewer`, `Branch` and `Base-SHA` explicitly. A new Issue starts without its number; update its Branch and Base-SHA before marking it READY. Use `scripts/validate_issue.py` on a locally saved Issue body before delegation. Text validation does not replace actual permission, ACK, or CI evidence.

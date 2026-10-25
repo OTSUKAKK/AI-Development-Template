@@ -1,89 +1,129 @@
 name: "AI Task"
-description: "Scoped work item with testable acceptance and handoff"
+description: "Versioned, scoped task contract for AI or human operators"
 title: "[TASK] "
 labels: []
 body:
   - type: input
     id: assignee_role
     attributes:
-      label: Assigned operator or agent ID
-      description: May be a GitHub username, runtime ID, or Unassigned. Assignment is provisional until the owner confirms it.
+      label: Agent-ID
+      description: Logical responsible agent; does not prove a distinct GitHub actor.
       placeholder: "Unassigned"
+    validations:
+      required: true
+  - type: dropdown
+    id: execution_mode
+    attributes:
+      label: Execution-Mode
+      options: [NATIVE_SUBAGENT, EXTERNAL_CHAT, DIRECT_ORCHESTRATOR, QUEUED]
+    validations:
+      required: true
+  - type: dropdown
+    id: launcher
+    attributes:
+      label: Launcher
+      options: [orchestrator-runtime, owner, orchestrator, none]
+    validations:
+      required: true
+  - type: dropdown
+    id: activation_state
+    attributes:
+      label: Activation-State
+      options: [NOT_STARTED, AWAITING_RUNTIME_START, WAITING_FOR_OWNER_WAKEUP, RUNNING, COMPLETE, BLOCKED]
+    validations:
+      required: true
+  - type: input
+    id: run_reference
+    attributes:
+      label: Run-Reference
+      description: Verified native invocation or other evidence URL; use "none" if not available.
+      placeholder: "none"
+  - type: input
+    id: vision_revision
+    attributes:
+      label: Vision-Revision
+      placeholder: "approved revision / TEMPLATE-N/A"
     validations:
       required: true
   - type: input
     id: milestone
     attributes:
-      label: Milestone / approved vision revision
-      description: "Reference ROADMAP.md and specs/vision.md; a draft is not approved."
-      placeholder: "M1 / vision revision 1"
+      label: Milestone
+      placeholder: "M1 / template hardening"
   - type: input
     id: instruction_revision
     attributes:
-      label: Instruction revision
-      description: "Start at 1. Orchestrator increments for material instruction changes; Worker progress comments echo the revision read."
+      label: Instruction-Revision
       placeholder: "1"
+    validations:
+      required: true
+  - type: dropdown
+    id: task_state
+    attributes:
+      label: Task-State
+      options: [READY, IN_PROGRESS, BLOCKED, IN_REVIEW]
+    validations:
+      required: true
   - type: input
     id: task_branch
     attributes:
-      label: Task branch (fill after Issue creation)
-      description: "Fresh branch per Issue, such as task/<issue-number>-<short-slug>."
-      placeholder: "task/123-login-ui"
-    validations:
-      required: false
+      label: Branch
+      description: Fill after Issue creation, before dispatch; task/<issue-number>-<slug>.
+      placeholder: "task/123-example or pending"
   - type: input
     id: base_sha
     attributes:
-      label: Approved base commit SHA (fill before editing)
-      placeholder: "Commit SHA"
-    validations:
-      required: false
+      label: Base-SHA
+      description: Actual approved base commit, before work starts.
+      placeholder: "40-character commit SHA or pending"
   - type: textarea
-    id: objective
+    id: allowed_paths
     attributes:
-      label: Objective and expected outcome
-      placeholder: "Describe one independently verifiable change"
+      label: Allowed-Paths
+      placeholder: "File paths that this Issue owns"
+    validations:
+      required: true
+  - type: textarea
+    id: forbidden_paths
+    attributes:
+      label: Forbidden-Paths
+      placeholder: "Files or directories excluded from this task"
     validations:
       required: true
   - type: textarea
     id: dependency
     attributes:
-      label: Dependencies and current spec
-      placeholder: "Blocked by #123, spec: specs/features/feature.md, base SHA: ..."
+      label: Depends-On
+      placeholder: "Issue links or none"
   - type: textarea
-    id: scope
+    id: objective
     attributes:
-      label: Allowed / forbidden paths and overlap
-      description: "Check all active task scopes for shared writable paths before parallel dispatch."
-      placeholder: "Allowed: ... / Forbidden: ... / Overlapping tasks: none or #..."
+      label: Objective
+      placeholder: "One independently verifiable outcome"
     validations:
       required: true
   - type: textarea
     id: acceptance
     attributes:
-      label: Observable acceptance criteria and tests
-      placeholder: "- [ ] Behavior; test command; evidence"
+      label: Acceptance
+      placeholder: "- [ ] Behavior + evidence + test command"
     validations:
       required: true
+  - type: input
+    id: reviewer
+    attributes:
+      label: Reviewer
+      description: Different reviewing agent/operator; pending until confirmed.
+      placeholder: "Agent-ID / pending"
   - type: dropdown
     id: risk
     attributes:
-      label: Risk level
-      options:
-        - low
-        - medium
-        - high - explicit owner approval required
+      label: Risk
+      options: [low, medium, high]
     validations:
       required: true
   - type: textarea
     id: constraints
     attributes:
-      label: Constraints and escalation
-      description: "Quotas, retries, environment access, known risks"
-  - type: checkboxes
-    id: ready
-    attributes:
-      label: Planning checks
-      options:
-        - label: "Interfaces and dependencies were considered"
-        - label: "Task can be independently verified"
+      label: Escalation
+      placeholder: "Budget, retries, special owner approvals, or blockers"
