@@ -32,6 +32,17 @@ The Orchestrator publishes task instructions to GitHub, Workers read assigned Is
 
 Apply `docs/AGENT-EXECUTION-MODES.md`: classify each task as `NATIVE_SUBAGENT`, `EXTERNAL_CHAT`, `DIRECT_ORCHESTRATOR` or `QUEUED` **based on real callable tools and authorization**. The earlier "Owner opens each selected chat" steps apply **only to EXTERNAL_CHAT**; native invocations require actual run evidence and can start without owner wakeup. For each new external task, prominently notify the owner and supply the real Issue-linked prompt; keep `WAITING_FOR_OWNER_WAKEUP` until verified ACK. Preserve task contracts and independent review. Issue `Execution-Mode` and activation evidence are required even when there is no native runner.
 
+## Machine-checkable Issue form contract
+
+The canonical GitHub `AI Task` Issue Form uses headings such as `### Agent-ID`, while programmatically created Issues may use `Agent-ID: value` lines. Both must contain the same execution mode, launcher, activation, instruction/vision revision, writable scope, acceptance and evidence fields. The Issue body is authoritative in either format. Before dispatch, fill the initially pending Issue number, `task/<number>-<slug>` Branch and 40-character Base-SHA. The field validator is read-only:
+
+```bash
+python3 scripts/validate_issue.py path/to/saved-issue-body.md
+python3 -m unittest discover -s tests -v
+```
+
+`Run-Reference` is `none` until observable evidence exists. `RUNNING` native execution requires a real invocation/run reference; `RUNNING` external execution requires an actual owner-launched Worker ACK reference. Never invent evidence. The validator detects missing/contradictory fields but cannot verify GitHub ACLs, run existence or independent review by itself.
+
 ## Instruction fields in the GitHub Issue body
 
 ```text
