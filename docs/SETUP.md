@@ -26,3 +26,5 @@ Do not use **Use this template** to overwrite an existing codebase. Follow [EXIS
 ## Canonical upload route when a ChatGPT GitHub connector cannot create repositories
 
 Create the empty repository yourself at <https://github.com/new>, then provide its exact `owner/repo` name to the assistant. Repository file-write access must be authorized. Uploading the ZIP through GitHub's web UI may require unpacking it locally first.
+
+For private-repository CI migration and cleanup, follow [CI-RUNNER.md](CI-RUNNER.md).

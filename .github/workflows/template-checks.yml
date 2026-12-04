@@ -9,15 +9,16 @@ permissions:
 
 jobs:
   template-integrity:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, otsuka-template-ci]
     timeout-minutes: 5
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+        run: |
+          uv venv --python 3.12 .ci-venv
+          echo "$GITHUB_WORKSPACE/.ci-venv/bin" >> "$GITHUB_PATH"
+          .ci-venv/bin/python --version
       - name: Validate template contracts
         run: python3 scripts/validate_template.py
       - name: Run template self-tests
@@ -25,3 +26,8 @@ jobs:
       # IMPORTANT: Add your application's build, lint, unit, integration,
       # E2E and security checks in separate jobs once the stack is chosen.
       # This workflow does NOT grant merge or release approval.
+
+      - name: Clean job virtual environment
+        if: always()
+        run: |
+          python3 -c 'from pathlib import Path; import shutil; p=Path(".ci-venv"); shutil.rmtree(p) if p.is_dir() and not p.is_symlink() else None'
