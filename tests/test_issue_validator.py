@@ -74,6 +74,16 @@ class IssueValidatorTests(unittest.TestCase):
         self.assertTrue(any("Agent-ID" in x for x in errors))
         self.assertTrue(any("QUEUED" in x for x in errors))
 
+    def test_queued_launcher_is_required_and_must_be_none(self):
+        content = (BODY.replace("DIRECT_ORCHESTRATOR", "QUEUED")
+                       .replace("Task-State: READY", "Task-State: TRIAGED"))
+        for value in ("", "pending", "owner"):
+            with self.subTest(launcher=value):
+                self.assertTrue(any("Launcher" in error for error in
+                                    validate(content.replace("Launcher: orchestrator", "Launcher: " + value))))
+        self.assertTrue(any("Launcher" in error for error in
+                            validate(BODY.replace("Launcher: orchestrator", "Launcher: none"))))
+
     def test_backlog_cannot_claim_running(self):
         content = (BODY.replace("DIRECT_ORCHESTRATOR", "QUEUED")
                        .replace("Launcher: orchestrator", "Launcher: none")

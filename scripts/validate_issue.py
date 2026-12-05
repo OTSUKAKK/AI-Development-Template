@@ -41,6 +41,9 @@ def validate(text):
         # Backlog findings can exist before a Worker has been selected.
         if name == "Agent-ID" and task_state in BACKLOG_STATES:
             continue
+        # QUEUED has a literal, required Launcher value of "none".
+        if name == "Launcher" and fields.get("Execution-Mode") == "QUEUED" and fields.get(name) == "none":
+            continue
         if missing(fields.get(name, "")):
             errors.append("Missing required field: " + name)
     mode = fields.get("Execution-Mode", "")
